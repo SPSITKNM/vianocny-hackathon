@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hello, Vianoce! – vianočný hackathon SPŠIT</title>
-<meta name="claude:search" content="Stránka jednodňového vianočného hackathonu pre študentov programovania: šesť vyučovacích hodín jedného dňa s programom po minútach, adventný kalendár deviatich výziev na spoločenské problémy vrátane vlastnej témy, roly v tíme, štruktúra pitchu, stratégia nasadenia a propagácie a hodnotenie. Zimná nočná ilustrácia so snežením, svetelnou girlandou, vianočným stromčekom a interaktívnym terminálom.">
+<meta name="claude:search" content="Stránka jednodňového vianočného hackathonu pre študentov programovania: šesť vyučovacích hodín jedného dňa s programom po minútach, štartovacím návodom so šablónou repozitára, ťahákom na rozhovor a personu, adventný kalendár deviatich výziev na spoločenské problémy vrátane vlastnej témy, roly v tíme, štruktúra pitchu, stratégia nasadenia a propagácie a hodnotenie. Zimná nočná ilustrácia so snežením, svetelnou girlandou, vianočným stromčekom a interaktívnym terminálom.">
 <meta name="description" content="Vianočný hackathon 18. 12. 2026, šesť vyučovacích hodín, SPŠ IT Kysucké Nové Mesto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +98,31 @@ nav a:hover{color:var(--ink);background:var(--card)}
 .mile h3{margin:6px 0 6px;font-size:18px}
 .mile p{margin:0;color:var(--mute);font-size:15px}
 .mile .out{display:block;margin-top:10px;font:13px var(--mono);color:var(--mint)}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;margin-top:26px}
+.kit .kc{background:#fff;border-radius:20px;padding:22px 24px}
+.kit .kc h3{font-size:18px;color:var(--red2)}
+.kc .code pre{font-size:14px}
+.note{font-size:14px;color:#4b6359;margin:12px 0 0}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chk li{padding-left:28px;position:relative}
+.chk li::before{content:'';position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:5px;border:2px solid var(--red2)}
+.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px}
+.steps li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--red2);color:#fff;display:grid;place-items:center;font:700 14px var(--head)}
+.steps b{font-family:var(--head);font-size:15px}
+.steps span{font-size:15px;color:#2f4b42}
+.light a{color:var(--red2)}
+.light code{color:#7a1c2a;background:#f1ece2;padding:1px 5px;border-radius:5px}
+.qs{margin:0;padding-left:20px;display:grid;gap:6px}
+.light details.hd{background:#fff;border-color:#e2ddd1}
+.rule{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:22px;background:var(--gold);color:#2a1a04;border-radius:16px;padding:14px 20px}
+.rule b{font-family:var(--head);font-size:16px}
+.lv3{display:grid;gap:10px;margin-top:16px}
+.lv3 .lr{display:grid;grid-template-columns:minmax(0,190px) repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.lv3 .lr>b{font:700 15px var(--head);align-self:center}
+.lv3 .lr>div{background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--mute)}
+.lv3 .lr>div em{display:block;font:600 13px var(--mono);font-style:normal;color:var(--gold);margin-bottom:2px}
+@media(max-width:760px){.kit,.lv3 .lr{grid-template-columns:minmax(0,1fr)}}
 .ag{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:6px}
 .ag li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;font-size:14px;color:var(--mute)}
 .ag b{font:600 13px var(--mono);color:var(--gold)}
@@ -244,7 +269,7 @@ footer h3{font:600 15px var(--mono)}
 <a class="skip" href="#myslienka">Preskočiť na obsah</a>
 <header><div class="hb">
 <a class="brand" href="#top">hello<span>,</span>vianoce</a>
-<nav aria-label="Sekcie"><a href="#myslienka">./myslienka</a><a href="#polrok">./program</a><a href="#vyzvy">./vyzvy</a><a href="#timy">./timy</a><a href="#pitch">./pitch</a><a href="#predaj">./predaj</a><a href="#hodnotenie">./hodnotenie</a><a href="#vyskum">./vyskum</a><a href="#faq">./--help</a></nav>
+<nav aria-label="Sekcie"><a href="#myslienka">./myslienka</a><a href="#polrok">./program</a><a href="#start">./start</a><a href="#vyzvy">./vyzvy</a><a href="#timy">./timy</a><a href="#pitch">./pitch</a><a href="#predaj">./predaj</a><a href="#hodnotenie">./hodnotenie</a><a href="#vyskum">./vyskum</a><a href="#faq">./--help</a></nav>
 </div><div id="garland" aria-hidden="true"></div></header>
 
 <main id="top">
@@ -358,11 +383,49 @@ footer h3{font:600 15px var(--mono)}
 </div>
 </section>
 
+<section class="band light" id="start">
+<div class="wrap">
+<p class="prompt">~/hello-vianoce $ <b>./start.sh --rychlo</b></p>
+<h2>Štart: čo pripraviť a ako byť online za desať minút</h2>
+<p class="lead">Najviac času sa na hackathonoch stráca na prvej hodine: chýba nabíjačka, účet, nefunguje deploy. Toto vyriešte vopred.</p>
+<div class="kit">
+<div class="kc"><h3>Prineste si</h3><ul class="chk"><li>notebook a nabíjačku</li><li>predlžovačku, ak máte</li><li>prihlasovacie údaje ku GitHubu</li><li>nainštalované VS Code a Git, pri C# aj .NET SDK</li><li>mobil na test a demo</li></ul><p class="note">Čas jednotlivých hodín sa riadi bežným zvonením. Miestnosť oznámime na Discorde.</p></div>
+<div class="kc wide"><h3>Online za desať minút</h3>
+<ol class="steps">
+<li><b>Otvorte šablónu</b><span><a href="https://github.com/SPSITKNM/hackathon-sablona">github.com/SPSITKNM/hackathon-sablona</a> a kliknite <em>Use this template → Create a new repository</em>. Repozitár musí byť Public.</span></li>
+<li><b>Zapnite Pages</b><span>V novom repozitári Settings → Pages → Deploy from a branch → main → / (root) → Save.</span></li>
+<li><b>Počkajte minútu</b><span>Adresa <code>https://meno-uctu.github.io/nazov-repozitara/</code> sa zobrazí hore v Settings → Pages.</span></li>
+<li><b>Prepíšte názov</b><span>V <code>index.html</code> zmeňte názov a vetu „Pomáhame ___“, potom commit a push. Stránka sa po chvíli aktualizuje.</span></li>
+<li><b>Založte Issue</b><span><a href="https://github.com/SPSITKNM/vianocny-hackathon/issues/new?template=odovzdanie.md">Nové Issue tímu</a> so šablónou na odovzdanie. Vložte doň adresu stránky.</span></li>
+</ol>
+<p class="note">Šablóna obsahuje funkčný príklad formulára s ukladaním do prehliadača a README s personou, MVP a launch canvasom. <a href="https://spsitknm.github.io/hackathon-sablona/">Takto vyzerá po nasadení.</a></p>
+</div>
+</div>
+<details class="hd"><summary>Používate C# Blazor WebAssembly? Dve pasce pri nasadení</summary>
+<div class="code" style="margin:8px 0 12px"><button class="copy" data-c="bz">Kopírovať</button><pre id="bz">dotnet publish -c Release -o publish</pre></div>
+<ul class="chk" style="margin-bottom:16px"><li>Na GitHub Pages nahrajte obsah <code>publish/wwwroot</code>, napríklad do vetvy <code>gh-pages</code>.</li><li>V <code>wwwroot/index.html</code> zmeňte <code>&lt;base href="/" /&gt;</code> na <code>&lt;base href="/nazov-repozitara/" /&gt;</code>.</li><li>Pridajte prázdny súbor <code>.nojekyll</code>, inak GitHub skryje priečinok <code>_framework</code>.</li><li>Ak Blazor nebeží do 4. hodiny, prejdite na HTML + JS. Funkčná jednoduchá stránka vyhráva.</li></ul>
+</details>
+
+<h3 style="margin-top:48px;font-size:22px">Ťahák na 2. hodinu: rozhovor a persona</h3>
+<p class="mute">Napíšte alebo zavolajte aspoň jednému človeku z cieľovej skupiny: starkej, susedovi, útulku, spolužiakovi. Desať minút stačí.</p>
+<div class="kit">
+<div class="kc"><h3>Päť otázok na rozhovor</h3><ol class="qs"><li>Kedy naposledy ste mali tento problém? Povedzte mi, ako to prebiehalo.</li><li>Čo ste vtedy urobili? Čo ste skúsili?</li><li>Čo na tom bolo najnepríjemnejšie?</li><li>Používate na to niečo dnes, aplikáciu, papier, niekoho z rodiny?</li><li>Keby ste mohli jednu vec zmeniť, čo by to bolo?</li></ol><p class="note">Pýtajte sa na minulosť, nie na budúcnosť. „Používali by ste aplikáciu?“ takmer každý zdvorilo odpovie áno.</p></div>
+<div class="kc"><h3>Persona</h3><div class="code"><button class="copy" data-c="ps">Kopírovať</button><pre id="ps">Meno a vek:
+Situácia:
+Čo ho trápi (jeho slovami):
+Čo dnes robí namiesto našej aplikácie:
+Čo by mu pomohlo:
+Odkiaľ to vieme (s kým sme hovorili):</pre></div><p class="note">Výsledok patrí do README a prvá veta pitchu sa začína touto osobou.</p></div>
+</div>
+</div>
+</section>
+
 <section class="band alt" id="vyzvy">
 <div class="wrap">
 <p class="prompt">~/hello-vianoce $ <b>ls ./advent/</b></p>
 <h2>Adventný kalendár výziev</h2>
 <p class="lead">Za každým okienkom je skutočný problém, ktorý cez sviatky bolí najviac. Každá výzva má skupinu ľudí, úlohu na Vianoce po hackathone, MVP, ktoré musí na konci dňa fungovať, bonusy pre rýchlych a návrh, ako riešenie nasadiť a propagovať. Deviate okienko je vaše.</p>
+<div class="rule"><b>Najviac dva tímy na jednu výzvu.</b><span>Na 1. hodine si tímy vylosujú poradie a v ňom si vyberajú. Keď je výzva obsadená dvakrát, okienko sa zatvára. Vlastná téma nemá limit.</span></div>
 <div class="advent" id="advent"></div>
 </div>
 </section>
@@ -427,6 +490,8 @@ footer h3{font:600 15px var(--mono)}
 <h2>Hodnotenie: 100 bodov, pravidlá vopred</h2>
 <p class="lead">Porota boduje prezentáciu, živé demo a odovzdaný repozitár. Kritériá sú známe od prvej hodiny.</p>
 <div class="bars crit" id="cbars"></div>
+<h3 style="margin-top:40px;font-size:22px">Čo znamenajú body</h3>
+<div class="lv3" id="lvl"></div>
 <p style="margin-top:26px;color:var(--mute)">Porota: vyučujúci programovania, ďalší učiteľ a hosť zvonku, napríklad absolvent alebo človek z organizácie, ktorej sa výzva týka. Každý porotca boduje sám, výsledok je priemer.</p>
 <div class="awards" id="awards"></div>
 </div>
@@ -455,7 +520,7 @@ footer h3{font:600 15px var(--mono)}
 <div>
 <p class="prompt">~/hello-vianoce $ <b>gh issue create --template tim</b></p>
 <h2>Všetko žije v GitHub Issues</h2>
-<p class="lead">Rovnako ako zadania z PRO. Na prvej hodine každý tím založí Issue s touto šablónou a priebežne ho dopĺňa. Na konci piatej hodiny musí byť kompletné, inak sa tím na prezentácie nezaradí.</p>
+<p class="lead">Rovnako ako zadania z PRO. Na prvej hodine každý tím založí <a href="https://github.com/SPSITKNM/vianocny-hackathon/issues/new?template=odovzdanie.md">Issue v repozitári hackathonu</a> s touto šablónou a priebežne ho dopĺňa. Na konci piatej hodiny musí byť kompletné, inak sa tím na prezentácie nezaradí.</p>
 <p style="color:var(--mute)">README v repozitári obsahuje problém v dvoch vetách, návod na spustenie, vyplnený launch canvas a zoznam toho, čo vzniklo s pomocou AI.</p>
 <div class="term">
 <div class="tb"><i></i><i></i><i></i><span>hello-vianoce shell · skúste help</span></div>
@@ -465,7 +530,7 @@ Napíšte help a stlačte Enter.
 <form id="tf"><label for="cmd">$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="help"></form>
 </div>
 </div>
-<div class="code"><button class="copy" id="cp">Kopírovať</button><pre id="tpl">## Tím
+<div class="code"><button class="copy" data-c="tpl">Kopírovať</button><pre id="tpl">## Tím
 Názov tímu:
 Členovia a roly:
 
@@ -677,6 +742,8 @@ $('pbars').innerHTML=pitch.map(p=>`<div class="bar"><div class="t"><b>${p[0]}</b
 
 const crit=[['Dopad',25,'rieši skutočný problém, overené rozhovormi a testami'],['Funkčné riešenie',25,'beží online, kód je čitateľný a tím ho vie vysvetliť'],['Nasadenie a propagácia',20,'launch canvas, rebrík nasadenia, skutoční používatelia'],['Prezentácia a demo',20,'príbeh, živé demo, odpovede, dodržaný čas'],['Kreativita a vianočný duch',10,'nápad, ktorý prekvapí, a teplo, ktoré z neho ide']];
 $('cbars').innerHTML=crit.map(c=>`<div class="bar"><div class="t"><b>${c[0]}</b><span>${c[2]}</span></div><div class="v"><i style="width:${c[1]*4}%"></i><em>${c[1]} b</em></div></div>`).join('');
+const lv=[['Dopad',['nevieme, koho sa to týka','skupina je jasná, overené len odhadom','konkrétny človek potvrdil, že problém má']],['Funkčné riešenie',['nebeží alebo nie je online','beží online, časť MVP funguje','všetky tri funkcie MVP fungujú a tím vysvetlí kód']],['Nasadenie a propagácia',['nevieme, kto to použije','launch canvas vyplnený všeobecne','konkrétny prvý používateľ, kanál a partner']],['Prezentácia a demo',['bez dema alebo cez čas','demo len na snímkach, čas dodržaný','živé demo, príbeh, dobré odpovede']],['Kreativita a vianočný duch',['bežné riešenie','zaujímavý nápad alebo prevedenie','prekvapí a zahreje']]];
+$('lvl').innerHTML=lv.map((l,x)=>{const mx=crit[x][1];return `<div class="lr"><b>${l[0]}</b>${l[1].map((t,i)=>`<div><em>${i===0?'0':i===1?Math.round(mx/2):mx} b</em>${t}</div>`).join('')}</div>`}).join('');
 const aw=[['Hlavná cena','najviac bodov celkovo','#e8344a'],['Cena publika','hlasujú spolužiaci, nie za vlastný tím','#ffcf6e'],['Najväčší dopad','riešenie, ktoré by partner nasadil hneď','#8fe3b8'],['Najlepší pitch','tri minúty, po ktorých chce človek pomôcť','#f5f1e8']];
 $('awards').innerHTML=aw.map(a=>`<div class="orn"><svg viewBox="0 0 84 96" aria-hidden="true"><path d="M42 0v12" stroke="#b3c5bb" stroke-width="2"/><rect x="34" y="10" width="16" height="10" rx="2" fill="#ffcf6e"/><circle cx="42" cy="56" r="36" fill="${a[2]}"/><path d="M8 50q34 14 68 0" stroke="rgba(0,0,0,.18)" stroke-width="6" fill="none"/><circle cx="30" cy="42" r="7" fill="rgba(255,255,255,.35)"/></svg><b>${a[0]}</b><p>${a[1]}</p></div>`).join('');
 
@@ -687,7 +754,7 @@ $('canvas').innerHTML=cv.map(c=>`<div><b>${c[0]}</b><p>${c[1]}</p><em>${c[2]}</e
 const chn=[['Rodina a starí rodičia','najrýchlejší prvý používateľ'],['EduPage','rodičia a učitelia celej školy'],['Školský Instagram','30-sekundové video dema'],['Plagát s QR kódom','chodba, jedáleň, čakáreň, obecná tabuľa'],['Mesto a obec','web mesta, mestské noviny, trhy'],['Partnerská organizácia','útulok, domov seniorov, knižnica'],['Lokálne médiá','regionálne noviny a rádio'],['Základné školy','ukážka mladším, dozvedia sa rodičia']];
 $('chan').innerHTML=chn.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
 
-$('cp').addEventListener('click',async()=>{const b=$('cp');try{await navigator.clipboard.writeText($('tpl').textContent);b.textContent='Skopírované'}catch(e){const r=document.createRange();r.selectNodeContents($('tpl'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Označené, stlačte Ctrl+C'}setTimeout(()=>b.textContent='Kopírovať',2200)});
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{const t=$(b.dataset.c);try{await navigator.clipboard.writeText(t.textContent);b.textContent='Skopírované'}catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Označené, stlačte Ctrl+C'}setTimeout(()=>b.textContent='Kopírovať',2200)});
 
 const cvs=$('snow'),ctx=cvs.getContext('2d');let fl=[],on=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0;
 const size=()=>{const r=cvs.getBoundingClientRect(),d=devicePixelRatio||1;cvs.width=r.width*d;cvs.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.round(r.width/9)},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*2.2+.6,s:Math.random()*.7+.3,w:Math.random()*6}))};
