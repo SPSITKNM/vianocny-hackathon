@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hello, Vianoce! – polročný hackathon SPŠIT</title>
-<meta name="claude:search" content="Stránka polročného školského hackathonu pre študentov programovania, ktorý štartuje pred Vianocami a končí Demo Day v apríli: mapa polroka so šprintami a míľnikmi, adventný kalendár deviatich výziev na spoločenské problémy vrátane vlastnej témy, roly v tíme, štruktúra pitchu, stratégia nasadenia a propagácie a hodnotenie. Zimná nočná ilustrácia so snežením, svetelnou girlandou, vianočným stromčekom a interaktívnym terminálom.">
-<meta name="description" content="Polročný hackathon na hodinách programovania SPŠ IT Kysucké Nové Mesto. Štart pod stromčekom, Demo Day v apríli.">
+<meta name="claude:search" content="Stránka polročného školského hackathonu pre študentov programovania, ktorý štartuje pred Vianocami a končí Demo Day v apríli: šesť vyučovacích hodín rozložených na mape polroka s programom každej hodiny, adventný kalendár deviatich výziev na spoločenské problémy vrátane vlastnej témy, roly v tíme, štruktúra pitchu, stratégia nasadenia a propagácie a hodnotenie. Zimná nočná ilustrácia so snežením, svetelnou girlandou, vianočným stromčekom a interaktívnym terminálom.">
+<meta name="description" content="Polročný hackathon na šiestich hodinách programovania SPŠ IT Kysucké Nové Mesto. Štart pod stromčekom, Demo Day v apríli.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -95,8 +95,11 @@ nav a:hover{color:var(--ink);background:var(--card)}
 .mile h3{margin:6px 0 6px;font-size:18px}
 .mile p{margin:0;color:var(--mute);font-size:15px}
 .mile .out{display:block;margin-top:10px;font:13px var(--mono);color:var(--mint)}
+.ag{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:6px}
+.ag li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;font-size:14px;color:var(--mute)}
+.ag b{font:600 13px var(--mono);color:var(--gold)}
 .mile.next{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,207,110,.18)}
-.mile.next::before{content:'najbližší';position:absolute;top:-11px;right:16px;background:var(--gold);color:#2a1a04;font:600 12px var(--mono);padding:2px 10px;border-radius:99px}
+.mile.next::before{content:'najbližšia';position:absolute;top:-11px;right:16px;background:var(--gold);color:#2a1a04;font:600 12px var(--mono);padding:2px 10px;border-radius:99px}
 .mile.done{opacity:.6}
 .week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .week div{padding:18px 20px;background:rgba(0,0,0,.16);border-right:1px solid var(--line)}
@@ -295,14 +298,14 @@ footer h3{font:600 15px var(--mono)}
 <div class="htxt">
 <div class="chip"><b id="cd">…</b><span id="cdt">Polročný hackathon SPŠIT</span></div>
 <h1>Hello,<span>Vianoce!</span></h1>
-<p class="lead">Hackathon, ktorý sa začne pod stromčekom a skončí v apríli na Demo Day. Polrok, deväť skutočných problémov z nášho okolia a tímy, ktoré svoje riešenie nielen postavia, ale aj nasadia a dostanú k ľuďom.</p>
+<p class="lead">Hackathon, ktorý sa začne pod stromčekom a skončí v apríli na Demo Day. Šesť vyučovacích hodín, deväť skutočných problémov z nášho okolia a tímy, ktoré svoje riešenie medzi hodinami postavia, nasadia a dostanú k ľuďom.</p>
 <div class="btns"><a class="btn p" href="#vyzvy">Otvoriť adventný kalendár výziev</a><a class="btn" href="#polrok">Mapa polroka</a></div>
 </div>
 <div class="stats">
-<div><b>18 týždňov</b><span>od 22. 12. do 29. 4.</span></div>
+<div><b>6 hodín</b><span>rozložených od 22. 12. do 29. 4.</span></div>
 <div><b>8 + 1</b><span>výziev a tvoja vlastná</span></div>
-<div><b>7 míľnikov</b><span>vrátane celodenného Hack Day</span></div>
-<div><b>1 Demo Day</b><span>pitch pred porotou a partnermi</span></div>
+<div><b>18 týždňov</b><span>práce v tíme medzi hodinami</span></div>
+<div><b>3 + 2 min</b><span>pitch a otázky na Demo Day</span></div>
 </div>
 </div>
 </section>
@@ -314,7 +317,7 @@ footer h3{font:600 15px var(--mono)}
 <p class="prompt">~/hello-vianoce $ <b>cat myslienka.md</b></p>
 <h2>Vianoce sú o ľuďoch. Tento polrok aj váš kód.</h2>
 <p class="lead">Celý rok riešite zadania, ktoré niekto vymyslel, aby ste sa niečo naučili. Tento polrok je iný: problémy sú skutočné a ľudia, ktorých sa týkajú, žijú okolo vás. Na konci budete riešenie obhajovať tak, ako ho obhajujú startupy na veľkých hackathonoch.</p>
-<p class="mute">Jednodňový hackathon dá adrenalín, ale projekt zväčša zomrie v pondelok. Preto ideme dlhšie: v decembri rozbalíte výzvu, cez sviatky sa porozprávate s ľuďmi, ktorých sa týka, v zime postavíte MVP, v marci si vyskúšate celodenný Hack Day a v apríli riešenie predstavíte porote a partnerom ako produkt.</p>
+<p class="mute">Jednodňový hackathon dá adrenalín, ale projekt zväčša zomrie v pondelok. Preto ideme dlhšie, ale úsporne: šesť vyučovacích hodín slúži na štart, mentoring a pitche, práca sa deje v tímoch medzi nimi. V decembri rozbalíte výzvu, cez sviatky sa porozprávate s ľuďmi, ktorých sa týka, v zime postavíte MVP, na jar ho dáte vyskúšať skutočným ľuďom a v apríli riešenie predstavíte porote a partnerom ako produkt.</p>
 <div class="pill3">
 <div><b>Postav</b><span>funkčné MVP, nie prezentáciu o aplikácii</span></div>
 <div><b>Nasaď</b><span>verejná URL, ktorú porota otvorí na mobile</span></div>
@@ -337,18 +340,17 @@ footer h3{font:600 15px var(--mono)}
 <svg class="drift top" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V22 Q1300 44 1120 28 T760 34 T400 24 T0 34Z" fill="#f6f3ec"/></svg>
 <div class="wrap">
 <p class="prompt">~/hello-vianoce $ <b>git log --graph --since=2026-12-22 --until=2027-04-29</b></p>
-<h2>Mapa polroka: od stromčeka po Demo Day</h2>
-<p class="lead">Päť fáz, sedem míľnikov a pevný týždenný rytmus na hodinách PRO. Dátumy sú orientačné a upravíme ich podľa rozvrhu a prázdnin.</p>
+<h2>Šesť hodín: od stromčeka po Demo Day</h2>
+<p class="lead">Na hackathon máme šesť vyučovacích hodín PRO. Každá má presný program na 45 minút a výstup, s ktorým tím musí prísť. Všetko ostatné sa deje v tíme medzi hodinami. Dátumy sú orientačné a upravíme ich podľa rozvrhu.</p>
 <div class="gantt" id="gantt"></div>
 <div class="miles" id="miles"></div>
-<h3 style="margin-top:48px;font-size:22px">Týždenný rytmus na hodinách PRO</h3>
+<h3 style="margin-top:48px;font-size:22px">Medzi hodinami: tu vzniká riešenie</h3>
 <div class="week">
-<div><em>prvých 5 minút</em><b>Stand-up</b><p>Každý tím: čo sme urobili, čo urobíme, čo nás blokuje. Na nohách, so stopkami.</p></div>
-<div><em>jadro hodiny</em><b>Práca v tíme</b><p>Kód, rozhovory, dizajn. Vyučujúci chodí po tímoch ako mentor, nie ako dozor.</p></div>
-<div><em>posledných 5 minút</em><b>Commit a report</b><p>Push do repozitára a tri riadky do týždenného GitHub Issue tímu.</p></div>
-<div><em>každé 2 – 3 týždne</em><b>Sprint review</b><p>Trojminútové demo pred triedou. Spätná väzba od spolužiakov je súčasť hodnotenia.</p></div>
+<div><em>každý týždeň</em><b>Práca v tíme</b><p>Zhruba hodina až dve: kód, rozhovory, dizajn. Kde a kedy, si tím dohodne sám.</p></div>
+<div><em>každý piatok</em><b>Report v Issue</b><p>Tri riadky do GitHub Issue tímu: čo sme urobili, čo ďalej, čo nás blokuje.</p></div>
+<div><em>priebežne</em><b>Commity</b><p>Aspoň jeden push týždenne. História repozitára ukáže, kto na čom pracoval.</p></div>
+<div><em>keď treba</em><b>Mentoring na Discorde</b><p>Otázky do kanála tímu. Zaseknutý tím nečaká na ďalšiu hodinu.</p></div>
 </div>
-<details class="hd"><summary>Harmonogram Hack Day 18. 3. (celý deň)</summary><ol class="tl" id="hack"></ol></details>
 </div>
 </section>
 
@@ -356,7 +358,7 @@ footer h3{font:600 15px var(--mono)}
 <div class="wrap">
 <p class="prompt">~/hello-vianoce $ <b>ls ./advent/</b></p>
 <h2>Adventný kalendár výziev</h2>
-<p class="lead">Za každým okienkom je skutočný problém, ktorý cez sviatky bolí najviac. Každá výzva má skupinu ľudí, úlohu na Vianoce, MVP na február, plnú verziu na apríl a návrh, ako riešenie nasadiť a propagovať. Deviate okienko je vaše.</p>
+<p class="lead">Za každým okienkom je skutočný problém, ktorý cez sviatky bolí najviac. Každá výzva má skupinu ľudí, úlohu na Vianoce, MVP na začiatok marca, plnú verziu na apríl a návrh, ako riešenie nasadiť a propagovať. Deviate okienko je vaše.</p>
 <div class="advent" id="advent"></div>
 </div>
 </section>
@@ -385,9 +387,9 @@ footer h3{font:600 15px var(--mono)}
 <section class="band" id="pitch">
 <svg class="drift top" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1440 V30 Q1240 46 1000 26 T560 34 T200 22 T0 30Z" fill="#f6f3ec"/></svg>
 <div class="wrap">
-<p class="prompt">~/hello-vianoce $ <b>./deploy --demo-day --cas=7min</b></p>
-<h2>Demo Day: sedem minút, šesť krokov, jedno živé demo</h2>
-<p class="lead">Porota nehodnotí slajdy, ale to, čo uvidí fungovať. Po siedmich minútach pitchu nasledujú tri minúty otázok. Na polročnom pitchi v januári máte len dve minúty: problém, persona a čo postavíte.</p>
+<p class="prompt">~/hello-vianoce $ <b>./deploy --demo-day --cas=3min</b></p>
+<h2>Demo Day: tri minúty, šesť krokov, jedno živé demo</h2>
+<p class="lead">Celý Demo Day sa musí zmestiť do jednej vyučovacej hodiny: osem tímov po tri minúty pitchu a dve minúty otázok. Porota nehodnotí slajdy, ale to, čo uvidí fungovať. Na polročnom pitchi v januári máte dve minúty: problém, persona a čo postavíte.</p>
 <div class="bars" id="pbars"></div>
 <div class="prules">
 <div><b>Demo na mobile</b><p>Porota si otvorí vašu URL cez QR kód. Ak demo zlyhá, máte pripravené 30-sekundové video.</p></div>
@@ -395,7 +397,7 @@ footer h3{font:600 15px var(--mono)}
 <div><b>Hovorí každý</b><p>Každý člen tímu povie aspoň jednu časť. Otázku na kód môže dostať ktokoľvek.</p></div>
 <div><b>Čísla s pôvodom</b><p>Každý údaj má na slajde zdroj. Najsilnejšie čísla sú vaše vlastné: koľko ľudí to skúsilo a čo povedali.</p></div>
 <div><b>Ukážte cestu</b><p>Jeden slajd s mapou polroka: čo sme zistili v januári a čo sme kvôli tomu zmenili.</p></div>
-<div><b>Tvrdý stop</b><p>Po 7:00 vypneme mikrofón. Generálka pred spolužiakmi týždeň pred Demo Day je povinná.</p></div>
+<div><b>Tvrdý stop</b><p>Po 3:00 končíte, inak sa hodina nezmestí. Generálku so stopkami máte na piatej hodine.</p></div>
 </div>
 </div>
 </section>
@@ -419,9 +421,9 @@ footer h3{font:600 15px var(--mono)}
 <div class="wrap">
 <p class="prompt">~/hello-vianoce $ <b>cat hodnotenie.json</b></p>
 <h2>Hodnotenie: proces aj výsledok, pravidlá vopred</h2>
-<p class="lead">Za polrok sa nehodnotí len posledných sedem minút. Štyridsať percent tvoria míľniky počas polroka, šesťdesiat percent Demo Day. Ako sa to premietne do známok z PRO, určí vyučujúci pri kickoffe.</p>
+<p class="lead">Za polrok sa nehodnotia len posledné tri minúty. Štyridsať percent tvoria výstupy, s ktorými tím prichádza na hodiny 2 až 5, šesťdesiat percent Demo Day. Ako sa to premietne do známok z PRO, určí vyučujúci pri kickoffe.</p>
 <div class="split">
-<div><h3>Celkové skóre</h3><div class="donut"><svg viewBox="0 0 42 42" id="donut" role="img" aria-label="40 % míľniky, 60 % Demo Day"></svg><ul id="dl"></ul></div></div>
+<div><h3>Celkové skóre</h3><div class="donut"><svg viewBox="0 0 42 42" id="donut" role="img" aria-label="40 % výstupy na hodiny, 60 % Demo Day"></svg><ul id="dl"></ul></div></div>
 <div><h3>Demo Day: 100 bodov</h3><div class="bars crit" id="cbars"></div></div>
 </div>
 <p style="margin-top:26px;color:var(--mute)">Porota Demo Day: vyučujúci programovania, ďalší učiteľ a hosť zvonku, napríklad absolvent alebo človek z organizácie, ktorej sa výzva týka. Každý porotca boduje sám, výsledok je priemer.</p>
@@ -439,7 +441,7 @@ footer h3{font:600 15px var(--mono)}
 <article><h3>How to organize a hackathon – A planning kit</h3><p>Nolte a kol., 2020, revidované 2025. Dvanásť rozhodnutí, ktoré organizátor musí urobiť, a ich kompromisy. Začína sa cieľom, nie logistikou.</p><p class="we"><b>Rozhodli sme:</b> cieľ je učenie a reálny dopad. Preto zmiešané tímy, výzvy pripravené vopred a kritériá zverejnené pred štartom.</p><a href="https://arxiv.org/abs/2008.08025">arxiv.org/abs/2008.08025</a></article>
 <article><h3>What happens to all these hackathon projects?</h3><p>Nolte, Chounta, Herbsleb, CSCW 2020. Ktoré projekty po hackathone pokračujú? Súvisí to s prípravou pred podujatím, rôznorodosťou zručností v tíme a plánom, čo bude ďalej.</p><p class="we"><b>Rozhodli sme:</b> namiesto jedného dňa celý polrok s úlohou na Vianoce, rebríkom nasadenia a partnermi na Demo Day.</p><a href="https://alexandernolte.github.io/">alexandernolte.github.io</a></article>
 <article><h3>Rakathon</h3><p>AI hackathon proti rakovine v strednej Európe, ktorým sa inšpiroval prvý Hello, SPŠIT!. Problémy prinášajú ľudia, ktorí s nimi denne žijú, technici hľadajú riešenie.</p><p class="we"><b>Rozhodli sme:</b> každá výzva má konkrétnu skupinu ľudí a úloha na Vianoce je rozhovor aspoň s tromi z nich.</p><a href="https://www.rakathon.cz/">rakathon.cz</a></article>
-<article><h3>Hack Košice a študentské hackathony</h3><p>Najznámejší študentský hackathon na Slovensku: malé tímy, intenzívny čas, demo na konci. Bežné kritériá týchto podujatí sú dopad, technické prevedenie, použiteľnosť a prezentácia.</p><p class="we"><b>Rozhodli sme:</b> intenzitu si zachováme v marcovom Hack Day a ku kritériám pridáme samostatné body za nasadenie a propagáciu.</p><a href="https://hackkosice.com/">hackkosice.com</a></article>
+<article><h3>Hack Košice a študentské hackathony</h3><p>Najznámejší študentský hackathon na Slovensku: malé tímy, intenzívny čas, demo na konci. Bežné kritériá týchto podujatí sú dopad, technické prevedenie, použiteľnosť a prezentácia.</p><p class="we"><b>Rozhodli sme:</b> rovnaké kritériá a demo na konci, plus samostatné body za nasadenie a propagáciu, ktoré sa na školách často vynechávajú.</p><a href="https://hackkosice.com/">hackkosice.com</a></article>
 <article><h3>Koľko lásky sa zmestí do krabice od topánok?</h3><p>Slovenská vianočná zbierka pre osamelých seniorov, ktorá podľa organizátorov rozdala viac ako 293 000 krabíc. Najväčší dopad má často jednoduchá vec, dobre zorganizovaná.</p><p class="we"><b>Rozhodli sme:</b> výzva Krabica od srdca. Názov a koncept zbierky sú chránenou známkou, preto ich v riešeniach nepoužívame.</p><a href="https://www.startitup.sk/?p=984990">startitup.sk</a></article>
 <article><h3>Eurostat: potravinový odpad v EÚ</h3><p>V roku 2022 približne 132 kg na obyvateľa EÚ, z toho 54 % v domácnostiach, teda okolo 72 kg. Slovenské odhady sa podľa metodiky pohybujú zhruba od 100 do 160 kg na osobu.</p><p class="we"><b>Rozhodli sme:</b> výzva Nič do koša a pravidlo, že každé číslo v pitchi má zdroj.</p><a href="https://slovakia.representation.ec.europa.eu/news/v-roku-2022-sa-v-eu-vyhodilo-132-kilogramov-potravin-na-obyvatela-2024-10-04_sk">ec.europa.eu</a></article>
 </div>
@@ -452,7 +454,7 @@ footer h3{font:600 15px var(--mono)}
 <div>
 <p class="prompt">~/hello-vianoce $ <b>gh issue create --template tim</b></p>
 <h2>Všetko žije v GitHub Issues</h2>
-<p class="lead">Rovnako ako zadania z PRO. Pri kickoffe každý tím založí jedno Issue s touto šablónou a celý polrok doň pridáva týždenné reporty ako komentáre. Pred každým míľnikom aktualizuje hlavný popis.</p>
+<p class="lead">Rovnako ako zadania z PRO. Na prvej hodine každý tím založí jedno Issue s touto šablónou a celý polrok doň každý piatok pridáva report ako komentár. Pred každou hodinou aktualizuje hlavný popis.</p>
 <p style="color:var(--mute)">README v repozitári obsahuje problém v dvoch vetách, návod na spustenie, systémovú analýzu, vyplnený launch canvas a zoznam toho, čo vzniklo s pomocou AI.</p>
 <div class="term">
 <div class="tb"><i></i><i></i><i></i><span>hello-vianoce shell · skúste help</span></div>
@@ -474,14 +476,13 @@ Jedna veta: Pomáhame ___, ktorí ___, tým, že ___.
 Nasadená URL:
 Repozitár:
 
-## Míľniky
-[ ] 22. 12.  tím a výzva
-[ ] 7. 1.    3 rozhovory zo sviatkov
-[ ] 28. 1.   polročný pitch + analýza
-[ ] 26. 2.   MVP online
-[ ] 18. 3.   Hack Day
-[ ] 9. 4.    test s 5 ľuďmi mimo tímu
-[ ] 29. 4.   Demo Day
+## Hodiny a výstupy
+[ ] 1. hodina 22. 12.  tím, výzva, repozitár
+[ ] 2. hodina 14. 1.   3 rozhovory zo sviatkov
+[ ] 3. hodina 28. 1.   2-min pitch + analýza
+[ ] 4. hodina 4. 3.    MVP online
+[ ] 5. hodina 8. 4.    test s 5 ľuďmi mimo tímu
+[ ] 6. hodina 29. 4.   Demo Day
 
 ## Nasadenie a propagácia
 Prvých 5 používateľov:
@@ -503,11 +504,11 @@ Kto to bude udržiavať po Demo Day:
 <details><summary>Musím vedieť dobre programovať?</summary><p>Nie. Tím potrebuje aj človeka na výskum, dizajn a pitch. Štvrtina bodov z Demo Day je za dopad a pätina za nasadenie a propagáciu.</p></details>
 <details><summary>Čo máme urobiť cez Vianoce?</summary><p>Žiadny kód. Porozprávať sa aspoň s tromi ľuďmi, ktorých sa problém týka, a zapísať, čo vás prekvapilo. Sviatky sú ideálne: rodina, starí rodičia, susedia.</p></details>
 <details><summary>Môžeme zmeniť tému?</summary><p>Do polročného pitchu 28. 1. áno, ak vám rozhovory ukážu, že problém je inde. To nie je zlyhanie, presne na to sú rozhovory. Neskôr už len po dohode s vyučujúcim.</p></details>
-<details><summary>Ako funguje vlastná téma?</summary><p>Pošlite ju do prihlášky pri kickoffe. Musí mať konkrétnu skupinu ľudí mimo tímu a vyučujúci ju schváli najneskôr 7. 1. Hodnotí sa podľa rovnakých kritérií.</p></details>
+<details><summary>Ako funguje vlastná téma?</summary><p>Pošlite ju do prihlášky pri kickoffe. Musí mať konkrétnu skupinu ľudí mimo tímu a vyučujúci ju schváli najneskôr na druhej hodine 14. 1. Hodnotí sa podľa rovnakých kritérií.</p></details>
 </div>
 <div>
-<details><summary>Čo je Hack Day?</summary><p>Jeden celý deň v marci, keď všetky tímy pracujú naplno ako na klasickom hackathone. Cieľ: posunúť MVP na verziu, ktorú dáte do rúk skutočným ľuďom.</p></details>
-<details><summary>A čo maturita a čas?</summary><p>Demo Day je koncom apríla, pred koncom vyučovania štvrtákov. Ťažisko práce je na hodinách PRO; doma len rozhovory a dokončenie toho, čo nestihnete.</p></details>
+<details><summary>Šesť hodín na celý projekt?</summary><p>Hodiny nie sú na programovanie, ale na štart, spätnú väzbu, pitche a Demo Day. Riešenie vzniká v tíme medzi hodinami, rátajte zhruba s hodinou až dvoma týždenne. Kto sa zasekne, píše na Discord.</p></details>
+<details><summary>A čo maturita?</summary><p>Demo Day je koncom apríla, pred koncom vyučovania štvrtákov. Pred písomnou maturitou si tímy môžu prácu rozvrhnúť tak, aby MVP stihli skôr.</p></details>
 <details><summary>Čo sa stane s projektom po Demo Day?</summary><p>Patrí tímu. Najlepšie môžu pokračovať ako maturitný alebo ročníkový projekt, ak sa na tom dohodnete s vyučujúcim, alebo ich prevezme partner.</p></details>
 <details><summary>Smiem pracovať s osobnými údajmi?</summary><p>Nie s reálnymi. Používajte vymyslené mená a dáta a v pitchi povedzte, ako by ste údaje chránili. Pri téme duševného zdravia nič neukladajte na server.</p></details>
 </div>
@@ -539,25 +540,22 @@ const lights=()=>{const n=Math.max(12,Math.round(innerWidth/46));g.innerHTML=Arr
 lights();addEventListener('resize',lights);
 
 const ms=[
-['2026-12-22','Vianočný kickoff','Odhalenie adventného kalendára, tímy, výber výzvy, založenie repozitára a Issue.','tím, výzva, repozitár'],
-['2027-01-07','Návrat zo sviatkov','Každý tím prinesie zápis troch rozhovorov s ľuďmi, ktorých sa problém týka.','3 rozhovory, persona'],
-['2027-01-28','Polročný pitch','Dvojminútový pitch problému a návrhu riešenia, systémová analýza (FURPS + UML). Pred polročným vysvedčením.','analýza, 2-min pitch'],
-['2027-02-26','MVP online','Jadro aplikácie nasadené na verejnej URL. Tri veci, ktoré musia fungovať.','URL, ktorá funguje'],
-['2027-03-18','Hack Day','Celý deň naplno: posun z MVP na verziu pre skutočných ľudí.','verzia na testovanie'],
-['2027-04-09','Testy s ľuďmi','Aspoň päť ľudí mimo tímu riešenie vyskúšalo, zistenia sú v README.','5 testov, zmeny'],
-['2027-04-29','Demo Day','Sedemminútový pitch s live demom pred porotou, partnermi a spolužiakmi.','pitch, ceny']];
-const ph=[['Kickoff a vianočná úloha','rozbaľ výzvu, hovor s ľuďmi','2026-12-22','2027-01-06','y'],['Objav a analýza','problém, persona, FURPS + UML','2027-01-07','2027-01-28','g'],['Šprint 1: MVP','jadro aplikácie online','2027-02-01','2027-02-26',''],['Šprint 2: testy a Hack Day','skutoční používatelia, iterácia','2027-03-01','2027-04-09',''],['Launch a Demo Day','propagácia, partneri, pitch','2027-04-12','2027-04-29','y']];
+['2026-12-22','Vianočný kickoff','Otvárame adventný kalendár. Tímy odchádzajú na prázdniny s výzvou a úlohou na sviatky.','tím, výzva, repozitár, Issue',[[10,'Prečo to robíme, pravidlá, hodnotenie'],[10,'Otvárame okienka výziev'],[15,'Tímy a výber výzvy'],[10,'Repozitár, Issue, úloha na Vianoce']]],
+['2027-01-14','Problém a návrh','Z rozhovorov zo sviatkov vznikne persona a jasný rozsah MVP.','3 rozhovory zo sviatkov',[[5,'Stand-up tímov'],[15,'Zistenia z rozhovorov → persona'],[15,'MVP: tri veci, ktoré musia fungovať'],[10,'Rozdelenie analýzy FURPS + UML']]],
+['2027-01-28','Polročný pitch','Prvé vystúpenie pred triedou, ešte pred polročným vysvedčením. Posledná šanca zmeniť tému.','2-min pitch, analýza',[[32,'8 tímov × (2 min pitch + 2 min spätná väzba)'],[8,'Schválenie tém, prípadné zmeny'],[5,'Plán práce do MVP']]],
+['2027-03-04','MVP review','Každý tím ukáže, čo beží na verejnej URL. Porota si to otvorí na mobile.','MVP online',[[24,'8 tímov × 3 min demo z mobilu'],[16,'Mentoring pri tímoch, plán testov'],[5,'Kontrola launch canvasu v1']]],
+['2027-04-08','Testy a generálka','Tímy si navzájom testujú riešenia a skúšajú pitch so stopkami.','test s 5 ľuďmi mimo tímu',[[20,'Tímy si navzájom testujú aplikácie'],[20,'Generálka pitchu v dvojiciach tímov'],[5,'Posledné úpravy pred Demo Day']]],
+['2027-04-29','Demo Day','Pitch s live demom pred porotou, partnermi a spolužiakmi.','pitch, ceny',[[40,'8 tímov × (3 min pitch + 2 min otázky)'],[5,'Hlasovanie publika a vyhlásenie']]]];
+const ph=[['Vianočná úloha','rozhovory s ľuďmi','2026-12-22','2027-01-13','y'],['Objav a návrh','persona, analýza, pitch','2027-01-14','2027-01-28','g'],['Stavba MVP','jadro aplikácie online','2027-01-29','2027-03-04',''],['Testy s ľuďmi','skutoční používatelia, úpravy','2027-03-05','2027-04-08',''],['Launch a Demo Day','propagácia, partneri, pitch','2027-04-09','2027-04-29','y']];
 const mon=[['2026-12-21','dec'],['2027-01-01','jan'],['2027-02-01','feb'],['2027-03-01','mar'],['2027-04-01','apr']];
 const tpc=(today-S)/span*100,nowL=tpc>=0&&tpc<=100?`<span class="now" style="left:${tpc}%"></span>`:'';
 $('gantt').innerHTML=`<div class="months"><div class="t"></div><div class="ax">${mon.map(m=>`<span style="left:${pc(m[0])}%">${m[1]}</span>`).join('')}</div></div>`+
 ph.map(p=>`<div class="row"><div class="t"><b>${p[0]}</b><span>${p[1]}</span></div><div class="tr"><i class="${p[4]}" style="left:${pc(p[2])}%;width:${pc(p[3])-pc(p[2])}%">${fmt(D(p[2]))} – ${fmt(D(p[3]))}</i>${nowL}</div></div>`).join('')+
-`<div class="row"><div class="t"><b>Míľniky</b><span>body za proces</span></div><div class="tr">${ms.map((m,x)=>`<i class="ms" style="left:${pc(m[0])}%" title="${m[1]}">${x+1}</i>`).join('')}</div></div>`;
+`<div class="row"><div class="t"><b>Vyučovacie hodiny</b><span>6 × 45 minút</span></div><div class="tr">${ms.map((m,x)=>`<i class="ms" style="left:${pc(m[0])}%" title="${m[1]}">${x+1}</i>`).join('')}</div></div>`;
 const nx=ms.findIndex(m=>D(m[0])>=today);
-$('miles').innerHTML=ms.map((m,x)=>`<div class="mile${x===nx?' next':''}${nx<0||x<nx?' done':''}"><time>${x+1} · ${fmt(D(m[0]))} ${D(m[0]).getFullYear()}</time><h3>${m[1]}</h3><p>${m[2]}</p><span class="out">→ ${m[3]}</span></div>`).join('');
+$('miles').innerHTML=ms.map((m,x)=>`<div class="mile${x===nx?' next':''}${nx<0||x<nx?' done':''}"><time>${x+1}. hodina · ${fmt(D(m[0]))} ${D(m[0]).getFullYear()}</time><h3>${m[1]}</h3><p>${m[2]}</p><span class="out">${x?'tím prinesie':'tím odchádza s'}: ${m[3]}</span><ol class="ag">${m[4].map(a=>`<li><b>${a[0]}′</b><span>${a[1]}</span></li>`).join('')}</ol></div>`).join('');
 if(nx>=0){const d=Math.round((D(ms[nx][0])-today)/864e5);$('cd').textContent=d===0?'dnes':d===1?'zajtra':'o '+d+(d<5?' dni':' dní');$('cdt').textContent=ms[nx][1]+', '+fmt(D(ms[nx][0]))}else{$('cd').textContent='hotovo';$('cdt').textContent='Demo Day je za nami'}
 
-const hack=[['07:50','Kakao a setup','Notebooky, nabíjačky, plán dňa na tabuli každého tímu.'],['08:00','Kickoff dňa','Pravidlá, cieľ dňa, rýchly prehľad, kde je každý tím. 15 minút.'],['08:15','Hack blok I','Tri veci, ktoré dnes musia byť hotové. Žiadne nové nápady, len dotiahnutie.'],['10:15','Checkpoint s mentorom','Tri minúty na tím. Mentor môže škrtnúť polovicu plánu, a to je dobre.'],['10:30','Hack blok II','Prvý test so spolužiakom z iného tímu.'],['12:00','Obed','Naozaj od počítača.'],['12:30','Hack blok III','Opravy chýb z testov, deploy, aktualizácia README.'],['13:45','Mini-demo','Dve minúty na tím pred triedou: čo sa dnes posunulo. Hlasovanie o cenu Hack Day.'],['14:30','Koniec','Push, report do Issue, upratať triedu.']];
-$('hack').innerHTML=hack.map(h=>`<li><time>${h[0]}</time><div><b>${h[1]}</b><p>${h[2]}</p></div></li>`).join('');
 
 const icon={
 senior:'<circle cx="35" cy="22" r="10" fill="#ffcf6e"/><path d="M15 62c0-14 9-24 20-24s20 10 20 24z" fill="#e8344a"/><rect x="50" y="36" width="4" height="26" fill="#f5f1e8"/>',
@@ -662,9 +660,9 @@ w:'Aplikácia o prístupnosti, ktorá sama nie je prístupná, je v porote mínu
 who:'Konkrétna skupina ľudí, ktorú viete pomenovať a s ktorou ste hovorili.',
 why:'Najlepšie projekty často vznikajú z vlastnej skúsenosti. Kto problém pozná zvnútra, vie, čo naozaj pomôže.',
 x:'Overte si cez sviatky, že problém nemáte len vy: aspoň traja ľudia mimo tímu ho musia potvrdiť vlastnými slovami.',
-mis:'Pošlite návrh pri kickoffe. Vyučujúci ho schváli najneskôr 7. 1. podľa výsledku rozhovorov.',
-mvp:['Problém v jednej vete: „___ majú problém s ___, pretože ___.“','Traja ľudia mimo tímu, ktorí problém potvrdia.','Funkčné jadro nasadené online do 26. 2.'],
-full:['Rovnaké míľniky ako pri ostatných výzvach.','Spoločenský presah: pomáha ľuďom mimo nás.'],
+mis:'Pošlite návrh pri kickoffe. Vyučujúci ho schváli najneskôr na druhej hodine 14. 1. podľa výsledku rozhovorov.',
+mvp:['Problém v jednej vete: „___ majú problém s ___, pretože ___.“','Traja ľudia mimo tímu, ktorí problém potvrdia.','Funkčné jadro nasadené online do 4. 3.'],
+full:['Rovnaké výstupy na hodiny ako pri ostatných výzvach.','Spoločenský presah: pomáha ľuďom mimo nás.'],
 st:'Akýkoľvek, ktorý tím zvládne.',
 go:'Rovnaký launch canvas a rebrík nasadenia ako pri ostatných výzvach.',
 m:'Navrhne tím a obháji ho v polročnom pitchi.',
@@ -674,21 +672,20 @@ const li=a=>'<ul>'+a.map(t=>`<li>${t}</li>`).join('')+'</ul>';
 const dlg=$('dlg');
 $('advent').addEventListener('click',e=>{const b=e.target.closest('.door');if(!b)return;const c=ch[b.dataset.x];
 $('dn').textContent=(c.own?'okienko ★':'okienko '+(+b.dataset.x+1))+' · '+c.k+' · náročnosť: '+c.lv;$('dt').textContent=c.n;
-$('dbody').innerHTML=`<p style="font-size:18px">${c.s}</p><div class="cols"><div class="box"><h4>pre koho</h4><p>${c.who}</p></div><div class="box"><h4>prečo práve teraz</h4><p>${c.why}</p></div></div><div class="box xmas"><h4>úloha na Vianoce</h4><p>${c.x}</p></div><div class="box mis"><h4>misia</h4><p style="font-size:18px">${c.mis}</p></div><div class="cols"><div><h4>MVP do 26. 2.</h4>${li(c.mvp)}</div><div><h4>plná verzia na Demo Day</h4>${li(c.full)}</div></div><div class="cols"><div class="box"><h4>odporúčaný stack</h4><p>${c.st}</p></div><div class="box"><h4>nasadenie a propagácia</h4><p>${c.go}</p></div></div><div class="cols"><div class="box"><h4>ako zmeriame dopad</h4><p>${c.m}</p></div><div class="box warn"><h4>pozor</h4><p>${c.w}</p></div></div>`;
+$('dbody').innerHTML=`<p style="font-size:18px">${c.s}</p><div class="cols"><div class="box"><h4>pre koho</h4><p>${c.who}</p></div><div class="box"><h4>prečo práve teraz</h4><p>${c.why}</p></div></div><div class="box xmas"><h4>úloha na Vianoce</h4><p>${c.x}</p></div><div class="box mis"><h4>misia</h4><p style="font-size:18px">${c.mis}</p></div><div class="cols"><div><h4>MVP na 4. hodinu (4. 3.)</h4>${li(c.mvp)}</div><div><h4>plná verzia na Demo Day</h4>${li(c.full)}</div></div><div class="cols"><div class="box"><h4>odporúčaný stack</h4><p>${c.st}</p></div><div class="box"><h4>nasadenie a propagácia</h4><p>${c.go}</p></div></div><div class="cols"><div class="box"><h4>ako zmeriame dopad</h4><p>${c.m}</p></div><div class="box warn"><h4>pozor</h4><p>${c.w}</p></div></div>`;
 if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
 $('dx').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-const pitch=[['Hák a problém','1 min','Jeden človek, jedna situácia, jedno číslo so zdrojom.'],['Čo sme zistili','1 min','Rozhovory zo sviatkov a testy: čo nás prekvapilo, čo sme zmenili.'],['Riešenie a živé demo','2,5 min','Na mobile cez nasadenú URL, jedna cesta používateľa od začiatku do konca.'],['Nasadenie','45 s','Kde to beží, čo to stojí, kto to bude spravovať.'],['Propagácia a partneri','1 min','Prví používatelia, kanál, partner, čísla.'],['Ďalší krok','15 s','Čo urobíme po Demo Day a s čím nám môžete pomôcť.']];
-const sec=t=>t.includes('min')?parseFloat(t.replace(',','.'))*60:parseFloat(t);
-$('pbars').innerHTML=pitch.map(p=>`<div class="bar"><div class="t"><b>${p[0]}</b><span>${p[2]}</span></div><div class="v"><i style="width:${sec(p[1])/150*100}%"></i><em>${p[1]}</em></div></div>`).join('');
+const pitch=[['Hák a problém','30 s','Jeden človek, jedna situácia, jedno číslo so zdrojom.'],['Čo sme zistili','20 s','Rozhovory zo sviatkov a testy: čo nás prekvapilo, čo sme zmenili.'],['Riešenie a živé demo','70 s','Na mobile cez nasadenú URL, jedna cesta používateľa od začiatku do konca.'],['Nasadenie','20 s','Kde to beží, čo to stojí, kto to bude spravovať.'],['Propagácia a partneri','30 s','Prví používatelia, kanál, partner, čísla.'],['Ďalší krok','10 s','Čo urobíme po Demo Day a s čím nám môžete pomôcť.']];
+$('pbars').innerHTML=pitch.map(p=>`<div class="bar"><div class="t"><b>${p[0]}</b><span>${p[2]}</span></div><div class="v"><i style="width:${parseFloat(p[1])/70*100}%"></i><em>${p[1]}</em></div></div>`).join('');
 
 const crit=[['Dopad',25,'rieši skutočný problém, overené rozhovormi a testami'],['Funkčné riešenie',25,'beží online, kód je čitateľný a tím ho vie vysvetliť'],['Nasadenie a propagácia',20,'launch canvas, rebrík nasadenia, skutoční používatelia'],['Prezentácia a demo',20,'príbeh, živé demo, odpovede, dodržaný čas'],['Kreativita a vianočný duch',10,'nápad, ktorý prekvapí, a teplo, ktoré z neho ide']];
 $('cbars').innerHTML=crit.map(c=>`<div class="bar"><div class="t"><b>${c[0]}</b><span>${c[2]}</span></div><div class="v"><i style="width:${c[1]*4}%"></i><em>${c[1]} b</em></div></div>`).join('');
-const parts=[['Míľniky 1 – 7',40,'#8fe3b8','rozhovory, analýza, MVP, Hack Day, testy, týždenné reporty'],['Demo Day',60,'#e8344a','100 bodov od poroty, prepočítané na 60 %']];
+const parts=[['Výstupy na hodiny 2 – 5',40,'#8fe3b8','rozhovory, analýza a pitch, MVP online, testy, piatkové reporty'],['Demo Day',60,'#e8344a','100 bodov od poroty, prepočítané na 60 %']];
 let off=25;$('donut').innerHTML='<circle cx="21" cy="21" r="15.9" fill="none" stroke="#12332a" stroke-width="7"/>'+parts.map(p=>{const s=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${p[2]}" stroke-width="7" stroke-dasharray="${p[1]} ${100-p[1]}" stroke-dashoffset="${off}"/>`;off-=p[1];return s}).join('')+'<text x="21" y="23" text-anchor="middle" font-family="Unbounded,sans-serif" font-size="6" font-weight="700" fill="#f5f1e8">100 %</text>';
 $('dl').innerHTML=parts.map(p=>`<li><b style="color:${p[2]}">${p[1]} %</b><span><strong style="color:var(--ink)">${p[0]}</strong><br>${p[3]}</span></li>`).join('');
-const aw=[['Hlavná cena','najviac bodov celkovo','#e8344a'],['Cena publika','hlasujú spolužiaci, nie za vlastný tím','#ffcf6e'],['Najväčší dopad','riešenie, ktoré partner nasadí hneď','#8fe3b8'],['Cena Hack Day','najväčší posun za jeden deň','#f5f1e8']];
+const aw=[['Hlavná cena','najviac bodov celkovo','#e8344a'],['Cena publika','hlasujú spolužiaci, nie za vlastný tím','#ffcf6e'],['Najväčší dopad','riešenie, ktoré partner nasadí hneď','#8fe3b8'],['Najlepší pitch','tri minúty, po ktorých chce človek pomôcť','#f5f1e8']];
 $('awards').innerHTML=aw.map(a=>`<div class="orn"><svg viewBox="0 0 84 96" aria-hidden="true"><path d="M42 0v12" stroke="#b3c5bb" stroke-width="2"/><rect x="34" y="10" width="16" height="10" rx="2" fill="#ffcf6e"/><circle cx="42" cy="56" r="36" fill="${a[2]}"/><path d="M8 50q34 14 68 0" stroke="rgba(0,0,0,.18)" stroke-width="6" fill="none"/><circle cx="30" cy="42" r="7" fill="rgba(255,255,255,.35)"/></svg><b>${a[0]}</b><p>${a[1]}</p></div>`).join('');
 
 const lad=[['Funguje u nás','notebook jedného člena tímu','dec'],['Funguje online','verejná URL na mobile','feb'],['Skúsil to cudzí človek','test mimo tímu, zapísané zistenia','mar'],['Vie o tom partner','útulok, mesto, škola videli demo','apr'],['Používa to päť ľudí','bez toho, aby sme stáli pri nich','Demo Day'],['Žije bez nás','niekto ho udržiava alebo prevezme','po Demo Day']];
@@ -711,10 +708,10 @@ const say=(t,c)=>{const s=document.createElement('span');if(c)s.className='c';s.
 const cmds={
 help:()=>'príkazy: vyzvy, polrok, dalsi, pitch, hodnotenie, sneh, clear',
 vyzvy:()=>ch.map((c,x)=>(c.own?'  ★':String(x+1).padStart(3))+'  '+c.n+'  ('+c.k+')').join('\n'),
-polrok:()=>ms.map((m,x)=>(x+1)+'  '+fmt(D(m[0])).padEnd(8)+m[1]).join('\n'),
-dalsi:()=>nx>=0?'najbližší míľnik: '+ms[nx][1]+', '+fmt(D(ms[nx][0]))+' → '+ms[nx][3]:'všetko hotové',
+polrok:()=>ms.map((m,x)=>(x+1)+'. hodina  '+fmt(D(m[0])).padEnd(8)+m[1]).join('\n'),
+dalsi:()=>nx>=0?'najbližšia hodina: '+ms[nx][1]+', '+fmt(D(ms[nx][0]))+' → '+ms[nx][3]:'všetko hotové',
 pitch:()=>pitch.map(p=>p[1].padEnd(8)+p[0]).join('\n'),
-hodnotenie:()=>'40 %  míľniky\n60 %  Demo Day\n'+crit.map(c=>String(c[1]).padStart(5)+' b  '+c[0]).join('\n'),
+hodnotenie:()=>'40 %  výstupy na hodiny 2 – 5\n60 %  Demo Day\n'+crit.map(c=>String(c[1]).padStart(5)+' b  '+c[0]).join('\n'),
 sneh:()=>{snow(!on);return on?'sneží':'sneh vypnutý'},
 'sudo vianoce':()=>'Povolenie udelené. Darček sa ale aj tak musí nasadiť sám.'};
 $('tf').addEventListener('submit',e=>{e.preventDefault();const v=$('cmd').value.trim().toLowerCase();$('cmd').value='';if(!v)return;say('$ '+v,1);
