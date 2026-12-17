@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello, Vianoce! – vianočný hackathon SPŠIT</title>
+<meta name="claude:search" content="Stránka školského vianočného hackathonu pre študentov programovania: priebeh dňa, osem výziev na spoločenské problémy plus vlastná téma, štruktúra prezentácie, stratégia nasadenia a propagácie a hodnotiace kritériá. Tmavý zimný dizajn v štýle terminálu so snežením, ilustráciou školy a stromčeka a interaktívnym príkazovým riadkom.">
+<meta name="description" content="Jeden deň, jeden skutočný problém, jedno nasadené riešenie. Vianočný hackathon na hodinách programovania SPŠ IT Kysucké Nové Mesto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1f1a;--bg2:#0f2a23;--card:#133429;--line:#24503f;--ink:#f3efe6;--mute:#b4c4bb;--red:#ff4d5e;--gold:#ffd27a;--mint:#8fe3b8;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--head:'Space Grotesk','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(40px,6.4vw,76px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}
+code,.mono{font-family:var(--mono)}
+code{overflow-wrap:anywhere;font-size:.92em;color:var(--mint)}
+pre,.scroll{overflow-x:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#111;padding:8px 12px;z-index:99}
+.skip:focus{left:12px}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.red{background:#5b1420}
+.prompt{font:14px var(--mono);color:var(--mint);margin:0 0 14px}
+.prompt b{color:var(--mute);font-weight:400}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(11,31,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{font:600 15px var(--mono);color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--red)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{flex:none;font:14px var(--mono);color:var(--mute);text-decoration:none;padding:10px 10px;border-radius:8px}
+nav a:hover{color:var(--ink);background:var(--card)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(36px,5vw,72px)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1 span{color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.tags li{font:14px var(--mono);border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--red);color:var(--ink);background:transparent;cursor:pointer}
+.btn.p{background:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(32px,4vw,56px)}
+.facts div{background:var(--bg);padding:16px 18px}
+.facts b{display:block;font:700 clamp(22px,2.4vw,32px) var(--head);color:var(--ink)}
+.facts span{font-size:14px;color:var(--mute)}
+.scene{width:100%;height:auto;display:block;border-radius:20px}
+.tw{animation:tw 2.4s ease-in-out infinite}
+.tw:nth-child(3n){animation-delay:.8s}.tw:nth-child(3n+1){animation-delay:1.6s}
+@keyframes tw{50%{opacity:.25}}
+/* idea */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.trio div{border-top:3px solid var(--line);padding-top:14px}
+.trio b{font:700 20px var(--head);display:block;margin-bottom:6px}
+.trio div:last-child{border-color:var(--red)}
+blockquote{margin:0;padding:22px 26px;background:var(--card);border-radius:16px;font:500 clamp(19px,1.8vw,23px)/1.45 var(--head)}
+blockquote cite{display:block;margin-top:12px;font:14px Inter,sans-serif;color:var(--mute);font-style:normal}
+/* timeline */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 26px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:500 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl time{font:600 17px var(--mono);color:var(--gold)}
+.tl h3{margin:0 0 4px;font-size:20px}
+.tl p{margin:0;color:var(--mute)}
+.tl .k{display:inline-block;margin-left:8px;font:13px var(--mono);color:var(--red);vertical-align:middle}
+.tl li.hot h3{color:var(--red)}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.phase div{background:var(--card);border-radius:16px;padding:20px 22px}
+.phase b{font:700 19px var(--head);display:block;margin-bottom:6px}
+.phase ul{margin:0;padding-left:18px;color:var(--mute)}
+/* challenges */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:28px}
+.ch{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;color:var(--ink);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:8px;min-height:220px}
+.ch:hover{border-color:var(--gold)}
+.ch .n{font:13px var(--mono);color:var(--mute)}
+.ch h3{margin:0;font-size:23px}
+.ch p{margin:0;color:var(--mute);font-size:15px}
+.ch .lv{margin-top:auto;font:13px var(--mono);color:var(--gold)}
+.ch.own{background:var(--red);border-color:var(--red)}
+.ch.own p,.ch.own .n,.ch.own .lv{color:#ffe3e6}
+.ch svg{width:44px;height:44px}
+dialog{max-width:min(860px,94vw);width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:0}
+dialog::backdrop{background:rgba(3,10,8,.78)}
+.dh{position:sticky;top:0;background:var(--bg2);display:flex;justify-content:space-between;gap:16px;align-items:start;padding:24px 28px 14px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:clamp(24px,3vw,34px);margin:4px 0 0}
+.x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.db{padding:20px 28px 28px;display:grid;gap:18px}
+.db h4{font:600 14px var(--mono);color:var(--gold);margin:0 0 6px}
+.db p,.db ul{margin:0;color:var(--ink)}
+.db ul{padding-left:20px}
+.db .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.db .box{background:var(--card);border-radius:14px;padding:16px 18px}
+.db .warn{border-left:4px solid var(--red)}
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.roles div{background:var(--card);border-radius:16px;padding:20px}
+.roles b{font:700 19px var(--head);display:block;margin-bottom:6px}
+.roles p{margin:0;color:var(--mute);font-size:15px}
+/* pitch */
+.bars{display:grid;gap:10px;margin-top:20px}
+.bar{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:center}
+.bar .t b{display:block;font:600 16px var(--head)}
+.bar .t span{font-size:14px;color:var(--mute)}
+.bar .v{position:relative;height:46px;background:var(--bg);border-radius:10px;overflow:hidden}
+.bar .v i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:10px}
+.bar .v em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:600 14px var(--mono);font-style:normal;color:#fff}
+.bar .v small{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--mute);max-width:60%;text-align:right;line-height:1.25}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.rules div{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.rules b{display:block;font:700 18px var(--head);margin-bottom:6px}
+.rules p{margin:0;color:var(--mute);font-size:15px}
+/* sell */
+.ladder{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:8px}
+.ladder li{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+.ladder .s{background:#7a1c2a;border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.ladder .s b{font:700 18px var(--head);color:#fff}
+.ladder .s span{color:#ffd9dd;font-size:15px}
+.canvas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.canvas div{background:rgba(0,0,0,.22);border-radius:14px;padding:16px 18px}
+.canvas b{display:block;font:700 17px var(--head);color:#fff;margin-bottom:4px}
+.canvas p{margin:0;color:#ffd9dd;font-size:15px}
+.canvas em{display:block;margin-top:8px;font:13px var(--mono);font-style:normal;color:var(--gold)}
+.chan{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:20px}
+.chan div{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px}
+.chan b{color:#fff;display:block;margin-bottom:2px}
+.chan span{color:#ffd9dd;font-size:15px}
+.red .prompt{color:var(--gold)}
+.red .lead{color:#ffd9dd}
+/* criteria */
+.crit .v i{background:var(--gold)}
+.crit .v em{color:#1a1206}
+.awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.awards div{background:var(--card);border-radius:16px;padding:18px 20px}
+.awards b{display:block;font:700 18px var(--head);color:var(--gold);margin-bottom:4px}
+.awards p{margin:0;color:var(--mute);font-size:15px}
+/* research */
+.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.src article{background:var(--card);border-radius:16px;padding:20px 22px}
+.src h3{font-size:19px;margin-bottom:6px}
+.src p{color:var(--mute);font-size:15px;margin-bottom:8px}
+.src .we{color:var(--ink)}
+.src .we b{color:var(--mint);font-weight:600}
+/* submit */
+.code{position:relative;background:#06130f;border:1px solid var(--line);border-radius:16px}
+.code pre{margin:0;padding:20px 22px;font:14px/1.6 var(--mono);color:var(--ink)}
+.copy{position:absolute;top:10px;right:10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+/* terminal */
+.term{background:#06130f;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.term .tb{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:13px var(--mono);color:var(--mute)}
+.term .tb i{width:12px;height:12px;border-radius:50%;background:var(--red)}.term .tb i+i{background:var(--gold)}.term .tb i+i+i{background:var(--mint)}
+#out{height:280px;overflow-y:auto;padding:16px 18px;font:14px/1.6 var(--mono);white-space:pre-wrap;color:var(--ink)}
+#out .c{color:var(--mint)}
+.term form{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 14px}
+.term label{font:14px var(--mono);color:var(--mint);white-space:nowrap}
+#cmd{flex:1;min-height:44px;background:transparent;border:0;color:var(--ink);font:16px var(--mono)}
+#cmd:focus{outline:none}
+.term form:focus-within{box-shadow:inset 0 0 0 2px var(--gold)}
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;gap:14px;align-items:center;min-height:56px;padding:12px 0;font:600 18px var(--head)}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';flex:none;width:30px;height:30px;border-radius:8px;background:var(--card);display:grid;place-items:center;font:600 18px var(--mono);color:var(--red)}
+details[open] summary::before{content:'−'}
+details p{color:var(--mute);padding:0 0 16px 44px;margin:0}
+footer{background:#06130f;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+footer p,footer li{color:var(--mute);font-size:15px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer h3{font-size:16px;font-family:var(--mono);color:var(--ink)}
+.big{font:700 clamp(28px,3.6vw,44px)/1.1 var(--head);color:var(--ink);margin-bottom:12px}
+@media(max-width:960px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.roles,.awards{grid-template-columns:repeat(2,minmax(0,1fr))}.canvas,.rules,.phase{grid-template-columns:repeat(2,minmax(0,1fr))}footer .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.trio,.roles,.awards,.canvas,.rules,.phase,.src,.db .cols{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr);gap:4px}.bar{grid-template-columns:minmax(0,1fr);gap:6px}.bar .v small{display:none}.dh,.db{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tw{animation:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#myslienka">Preskočiť na obsah</a>
+<header><div class="wrap">
+<a class="brand" href="#top">~/hello-<span>vianoce</span></a>
+<nav aria-label="Sekcie">
+<a href="#myslienka">./myslienka</a><a href="#priebeh">./priebeh</a><a href="#vyzvy">./vyzvy/</a><a href="#timy">./timy</a><a href="#pitch">./pitch</a><a href="#predaj">./predaj</a><a href="#hodnotenie">./hodnotenie</a><a href="#vyskum">./vyskum</a><a href="#faq">./--help</a>
+</nav>
+</div></header>
+
+<main id="top">
+<section class="band hero">
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+<div>
+<p class="prompt">~/spsit $ <b>make hackathon --edition=vianoce</b></p>
+<h1>Hello, <span>Vianoce!</span></h1>
+<p class="lead">Vianočný hackathon na hodinách programovania. Jeden deň, jeden skutočný problém z nášho okolia a jedno riešenie, ktoré na konci dňa beží online a ktoré tím predstaví porote ako produkt.</p>
+<ul class="tags"><li>4.BI</li><li>4.CI</li><li>4.AT</li><li>tímy 2 – 4</li><li>C# · web · AI</li></ul>
+<div class="btns"><a class="btn p" href="#vyzvy">Pozrieť výzvy</a><a class="btn" href="#priebeh">Priebeh dňa</a></div>
+</div>
+<svg class="scene" viewBox="0 0 600 470" role="img" aria-label="Zasnežená noc na Kysuciach: kopce, osvetlená budova školy SPŠIT a vianočný stromček, ktorého hviezdou je značka kódu">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071712"/><stop offset="1" stop-color="#1d4a3c"/></linearGradient>
+<linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset="1" stop-color="#c9d8d1"/></linearGradient>
+<clipPath id="r"><rect width="600" height="470" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#r)">
+<rect width="600" height="470" fill="url(#sky)"/>
+<circle cx="500" cy="78" r="34" fill="#f6ecd0"/><circle cx="514" cy="70" r="30" fill="#0b2019"/>
+<g fill="#f3efe6"><circle cx="60" cy="50" r="1.6"/><circle cx="140" cy="90" r="1.2"/><circle cx="230" cy="40" r="1.8"/><circle cx="330" cy="72" r="1.2"/><circle cx="410" cy="30" r="1.5"/><circle cx="560" cy="150" r="1.2"/><circle cx="30" cy="140" r="1.2"/><circle cx="290" cy="120" r="1"/></g>
+<path d="M0 250 Q90 170 190 220 T380 200 T600 215 V470 H0Z" fill="#2c5a4b"/>
+<path d="M0 250 Q90 170 190 220 T380 200 T600 215 V232 Q500 222 400 228 T190 240 T0 268Z" fill="#dfe8e3" opacity=".55"/>
+<path d="M0 300 Q120 240 260 285 T600 270 V470 H0Z" fill="#1f4538"/>
+<g fill="#13332a"><path d="M40 300 l14 -40 l14 40z"/><path d="M70 296 l11 -30 l11 30z"/><path d="M520 282 l14 -42 l14 42z"/><path d="M552 286 l10 -30 l10 30z"/></g>
+<g>
+<rect x="250" y="236" width="230" height="120" fill="#e9e2d4"/>
+<rect x="250" y="236" width="70" height="120" fill="#cfc7b8"/>
+<path d="M240 238 L365 196 L490 238Z" fill="#7a1c2a"/>
+<path d="M240 238 L365 196 L365 238Z" fill="#5b1420"/>
+<path d="M238 238 Q300 226 365 200 Q430 226 492 238 L492 244 L238 244Z" fill="#f4f1ea"/>
+<rect x="337" y="300" width="36" height="56" fill="#3a2a22"/>
+<rect x="296" y="250" width="138" height="20" fill="#0f2a23"/>
+<text x="365" y="265" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#ffd27a">SPŠIT</text>
+<g fill="#ffd27a"><rect x="266" y="282" width="22" height="18" opacity=".55"/><rect x="266" y="314" width="22" height="18"/><rect x="300" y="282" width="22" height="18"/><rect x="408" y="282" width="22" height="18"/><rect x="442" y="282" width="22" height="18" opacity=".6"/><rect x="408" y="314" width="22" height="18" opacity=".6"/><rect x="442" y="314" width="22" height="18"/><rect x="300" y="314" width="22" height="18" opacity=".6"/></g>
+</g>
+<path d="M0 360 Q150 320 300 352 T600 340 V470 H0Z" fill="url(#snowg)"/>
+<ellipse cx="148" cy="398" rx="78" ry="10" fill="#a9bdb3"/>
+<g>
+<path d="M148 150 L210 250 H86Z" fill="#1c5a43"/><path d="M148 150 L148 250 H86Z" fill="#164a37"/>
+<path d="M148 200 L226 318 H70Z" fill="#1c5a43"/><path d="M148 200 L148 318 H70Z" fill="#164a37"/>
+<path d="M148 255 L240 392 H56Z" fill="#1c5a43"/><path d="M148 255 L148 392 H56Z" fill="#164a37"/>
+<path d="M92 246 Q150 262 206 244" stroke="#f4f1ea" stroke-width="3" fill="none" opacity=".8"/>
+<path d="M78 312 Q150 332 220 310" stroke="#f4f1ea" stroke-width="3" fill="none" opacity=".8"/>
+<rect x="138" y="392" width="20" height="16" fill="#3a2a22"/>
+<g><circle class="tw" cx="118" cy="226" r="5" fill="#ff4d5e"/><circle class="tw" cx="170" cy="216" r="5" fill="#ffd27a"/><circle class="tw" cx="146" cy="238" r="4" fill="#8fe3b8"/><circle class="tw" cx="104" cy="290" r="5" fill="#ffd27a"/><circle class="tw" cx="160" cy="280" r="5" fill="#ff4d5e"/><circle class="tw" cx="196" cy="300" r="4" fill="#8fe3b8"/><circle class="tw" cx="90" cy="368" r="5" fill="#ff4d5e"/><circle class="tw" cx="132" cy="350" r="5" fill="#8fe3b8"/><circle class="tw" cx="180" cy="362" r="5" fill="#ffd27a"/><circle class="tw" cx="214" cy="376" r="4" fill="#ff4d5e"/></g>
+<rect x="116" y="118" width="64" height="34" rx="9" fill="#ffd27a"/>
+<text x="148" y="141" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="17" font-weight="600" fill="#5b1420">&lt;/&gt;</text>
+</g>
+<g><rect x="400" y="378" width="54" height="40" fill="#ff4d5e"/><rect x="400" y="378" width="18" height="40" fill="#d93646"/><rect x="422" y="378" width="10" height="40" fill="#ffd27a"/><rect x="396" y="370" width="62" height="10" fill="#e8404f"/>
+<rect x="470" y="392" width="40" height="26" fill="#8fe3b8"/><rect x="470" y="392" width="13" height="26" fill="#6cc99b"/><rect x="486" y="392" width="8" height="26" fill="#f4f1ea"/></g>
+<text x="427" y="440" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#3f5a50">tvoje riešenie</text>
+</g>
+</svg>
+</div>
+<div class="wrap"><div class="facts">
+<div><b>1 deň</b><span>od kickoffu po demo</span></div>
+<div><b>8 + 1</b><span>výziev a tvoja vlastná téma</span></div>
+<div><b>5 + 2 min</b><span>pitch a otázky poroty</span></div>
+<div><b>1 URL</b><span>riešenie musí bežať online</span></div>
+</div></div>
+</section>
+
+<section class="band" id="myslienka">
+<div class="wrap two">
+<div>
+<p class="prompt">~/hello-vianoce $ <b>cat myslienka.md</b></p>
+<h2>Vianoce sú o ľuďoch. Tak aj kód.</h2>
+<p>Celý semester riešite zadania, ktoré niekto vymyslel, aby ste sa niečo naučili. Tento deň je iný: problémy sú skutočné, ľudia, ktorých sa týkajú, žijú v Kysuckom Novom Meste a okolí, a riešenie budete obhajovať tak, ako ho obhajujú startupy a tímy na veľkých hackathonoch.</p>
+<p>Dobré hackathony nekončia víťazom. Končia tým, že niekto zistí, že dokáže za pár hodín postaviť vec, ktorá niekomu uľahčí život. A druhou, nepríjemnejšou lekciou: postaviť ju je polovica práce. Druhá polovica je dostať ju k ľuďom.</p>
+<div class="trio">
+<div><b>Postav</b><span>funkčné MVP, nie prezentáciu o aplikácii</span></div>
+<div><b>Nasaď</b><span>verejná adresa, ktorú si otvorí porota na mobile</span></div>
+<div><b>Predaj</b><span>kto to použije, ako sa o tom dozvie a kto to bude udržiavať</span></div>
+</div>
+</div>
+<div>
+<blockquote>„Fyzika skúma svet, aký je. Dejepis svet, aký bol. Informatika stavia svet, ktorý ešte neexistuje.“<cite>z Hello, SPŠIT! – nadväzujeme na prvý hackathon školy</cite></blockquote>
+<p style="margin-top:22px">Vianočná edícia je menšia a kratšia: odohrá sa na hodinách programovania, v triede, s tým, čo už viete. C#, web, Git a Claude Code z AI workshopu. Nikto nemusí byť najlepší programátor v triede; každý tím potrebuje aj človeka, ktorý vie rozprávať s ľuďmi a postaviť príbeh.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="priebeh">
+<div class="wrap">
+<p class="prompt">~/hello-vianoce $ <b>cat harmonogram.txt</b></p>
+<h2>Priebeh: od kakaa po vyhlásenie</h2>
+<p class="lead">Dva formáty. Ak sa podarí uvoľniť celý deň, ideme naplno. Ak máme len hodiny programovania, rozdelíme to na tri dvojhodinovky.</p>
+<div class="tabs" role="tablist" aria-label="Formát hackathonu">
+<button role="tab" id="t-den" aria-selected="true" aria-controls="tl">Celý deň</button>
+<button role="tab" id="t-hod" aria-selected="false" aria-controls="tl">Tri dvojhodinovky</button>
+</div>
+<ol class="tl" id="tl" role="tabpanel"></ol>
+<div class="phase">
+<div><b>Týždeň pred</b><ul><li>zverejníme výzvy, tímy sa prihlásia cez GitHub Issue</li><li>každý tím pošle dve preferované výzvy alebo návrh vlastnej</li><li>setup: GitHub účet, .NET SDK, VS Code, Claude Code</li><li>nikto nepíše kód dopredu, len si číta a pýta sa</li></ul></div>
+<div><b>Deň H</b><ul><li>kód vzniká len počas hackathonu, história commitov to ukáže</li><li>checkpoint s mentorom o 10:15</li><li>feature freeze o 12:30, potom už len deploy a pitch</li><li>prezentácie pred porotou a spolužiakmi</li></ul></div>
+<div><b>Po hackathone</b><ul><li>januárové demo pre partnerov (mesto, útulok, domov seniorov)</li><li>najlepšie projekty môžu pokračovať ako ročníkový alebo maturitný projekt, po dohode s vyučujúcim</li><li>krátka retrospektíva: čo nabudúce inak</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="vyzvy">
+<div class="wrap">
+<p class="prompt">~/hello-vianoce $ <b>ls ./vyzvy/</b></p>
+<h2>Výzvy: problémy, ktoré cez sviatky bolia najviac</h2>
+<p class="lead">Každá výzva má reálnu skupinu ľudí, minimum, ktoré musí na konci dňa fungovať, bonusy pre rýchlych a návrh, ako riešenie nasadiť a propagovať. Kliknite na kartu.</p>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><div class="mono" id="dn" style="color:var(--mute);font-size:13px"></div><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Zavrieť">×</button></div><div class="db" id="dbody"></div></dialog>
+
+<section class="band alt" id="timy">
+<div class="wrap">
+<p class="prompt">~/hello-vianoce $ <b>./zostav_tim --clenovia=2..4</b></p>
+<h2>Tím: štyri roly, nie štyria programátori</h2>
+<p class="lead">Vo výskume hackathonov sa opakuje jedno: projekty prežívajú tam, kde sa v tíme stretnú rôzne zručnosti. V malom tíme má človek aj dve roly, dôležité je, aby žiadna nechýbala.</p>
+<div class="roles">
+<div><b>Builder</b><p>Píše jadro aplikácie, drží repozitár a robí deploy. Rozhoduje, čo sa do MVP nezmestí.</p></div>
+<div><b>Dizajnér</b><p>Obrazovky, texty v aplikácii, prístupnosť pre seniorov či ľudí so zlým zrakom. Prvý používateľský test so spolužiakom.</p></div>
+<div><b>Výskumník dát</b><p>Zháňa čísla, kontakty a fakty o probléme. Overuje, či riešenie naozaj rieši to, čo tvrdíme.</p></div>
+<div><b>Hlas tímu</b><p>Pitch, slajdy, stratégia nasadenia a propagácie. Na prezentácii vedie, ale hovorí každý.</p></div>
+</div>
+<div class="rules">
+<div><b>Nemáš tím?</b><p>Napíš do prihlášky, čo ti ide. Pri kickoffe zložíme tímy tak, aby mal každý aspoň jedného človeka do kódu a jedného do príbehu.</p></div>
+<div><b>AI je povolená</b><p>Claude Code a iné nástroje áno. Porota sa ale môže ukázať na ľubovoľný riadok a spýtať sa, čo robí. Kód, ktorý nikto v tíme nevie vysvetliť, sa nehodnotí.</p></div>
+<div><b>Odporúčaný stack</b><p>HTML + JS na GitHub Pages (najrýchlejší deploy), C# Blazor WebAssembly tiež na Pages, alebo C# konzola s plánom, ako sa dostane k ľuďom.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="pitch">
+<div class="wrap">
+<p class="prompt">~/hello-vianoce $ <b>./deploy --komisia --cas=5min</b></p>
+<h2>Prezentácia: päť minút, šesť krokov, jedno živé demo</h2>
+<p class="lead">Porota nehodnotí slajdy, ale to, čo uvidí fungovať. Slajdy slúžia na problém a na to, čo príde po hackathone. Po pitchi nasledujú dve minúty otázok.</p>
+<div class="bars" id="pbars"></div>
+<div class="rules">
+<div><b>Demo na mobile</b><p>Porota si otvorí vašu URL cez QR kód na poslednom slajde. Ak demo zlyhá, máte pripravené 30-sekundové video alebo snímky obrazovky.</p></div>
+<div><b>Začnite človekom</b><p>Nie „naša aplikácia je…“, ale „Pani Mária má 78 rokov a minulé Vianoce jej prišla SMS o balíku…“. Persona z rozhovoru, nie z hlavy.</p></div>
+<div><b>Hovorí každý</b><p>Každý člen tímu povie aspoň jednu časť. Otázky poroty môže dostať ktokoľvek, aj otázku na kód.</p></div>
+<div><b>Žiadny kód na slajde</b><p>Ak chcete ukázať techniku, ukážte jeden diagram toku dát. Repozitár si porota otvorí sama.</p></div>
+<div><b>Čísla s pôvodom</b><p>Každý štatistický údaj má na slajde zdroj. Odhad je v poriadku, ak poviete, že je to odhad.</p></div>
+<div><b>Tvrdý stop</b><p>Po 5:00 vypneme mikrofón. Generálka v tíme o 13:00 je povinná, stopky v ruke.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band red" id="predaj">
+<div class="wrap">
+<p class="prompt">~/hello-vianoce $ <b>git push origin svet</b></p>
+<h2>Postaviť je jedna vec. Predať je druhá.</h2>
+<p class="lead">Väčšina hackathonových projektov zomrie v pondelok ráno. Nie preto, že by boli zlé, ale preto, že ich nikto nenasadil, nikto o nich nevedel a nikto ich neudržiaval. Preto je stratégia nasadenia a propagácie povinnou súčasťou pitchu a má 20 bodov zo 100.</p>
+<h3 style="margin-top:34px;color:#fff">Rebrík nasadenia: kam ste sa dostali?</h3>
+<ol class="ladder" id="ladder"></ol>
+<h3 style="margin-top:44px;color:#fff">Launch canvas: deväť otázok, na ktoré musí tím odpovedať</h3>
+<p style="color:#ffd9dd">Vyplňte ho v README repozitára. Pod každou otázkou je ukážka pre výzvu Nič do koša.</p>
+<div class="canvas" id="canvas"></div>
+<h3 style="margin-top:44px;color:#fff">Kanály, ktoré máme na dosah</h3>
+<div class="chan" id="chan"></div>
+</div>
+</section>
+
+<section class="band" id="hodnotenie">
+<div class="wrap">
+<p class="prompt">~/hello-vianoce $ <b>cat hodnotenie.json | jq .kriteria</b></p>
+<h2>Hodnotenie: 100 bodov, pravidlá vopred</h2>
+<p class="lead">Porota: vyučujúci programovania, jeden ďalší učiteľ a hosť zvonku (absolvent alebo človek z firmy či organizácie, ktorej sa výzva týka). Každý porotca boduje sám, výsledok je priemer.</p>
+<div class="bars crit" id="cbars"></div>
+<div class="awards">
+<div><b>Hlavná cena</b><p>najviac bodov od poroty</p></div>
+<div><b>Cena publika</b><p>hlasujú spolužiaci, za vlastný tím sa nehlasuje</p></div>
+<div><b>Najväčší dopad</b><p>riešenie, ktoré by si partner nasadil hneď</p></div>
+<div><b>Najlepší pitch</b><p>príbeh, po ktorom chce človek pomôcť</p></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="vyskum">
+<div class="wrap">
+<p class="prompt">~/hello-vianoce $ <b>grep -r "co funguje" ./vyskum</b></p>
+<h2>Prečo je hackathon postavený práve takto</h2>
+<p class="lead">Formát vychádza z výskumu organizovania hackathonov a zo skúseností z podujatí, ktoré sú študentom blízko. Pri každom zdroji je rozhodnutie, ktoré sme z neho urobili.</p>
+<div class="src">
+<article><h3>How to organize a hackathon – A planning kit</h3><p>Nolte a kol., 2020; revidované 2025. Rozoberá dvanásť rozhodnutí, ktoré organizátor musí urobiť, a ich kompromisy. Začína sa cieľom, nie logistikou.</p><p class="we"><b>Rozhodli sme:</b> cieľ je učenie a reálny dopad, nie súťaž o ceny. Preto tímy zmiešame, výzvy pripravíme vopred a kritériá zverejníme pred štartom.</p><a href="https://arxiv.org/abs/2008.08025">arxiv.org/abs/2008.08025</a></article>
+<article><h3>What happens to all these hackathon projects?</h3><p>Nolte, Chounta, Herbsleb, CSCW 2020. Skúma, ktoré projekty po hackathone pokračujú. Pokračovanie súvisí s prípravou pred podujatím, s rôznorodosťou zručností v tíme a s plánom, čo bude ďalej.</p><p class="we"><b>Rozhodli sme:</b> launch canvas a rebrík nasadenia sú povinné a januárové demo pre partnerov dáva projektom dôvod žiť.</p><a href="https://alexandernolte.github.io/">alexandernolte.github.io</a></article>
+<article><h3>Rakathon</h3><p>AI hackathon proti rakovine v strednej Európe, ktorým sa inšpiroval prvý Hello, SPŠIT!. Problémy prinášajú ľudia, ktorí s nimi denne žijú, technici hľadajú riešenie.</p><p class="we"><b>Rozhodli sme:</b> každá výzva má konkrétnu skupinu ľudí a tím musí aspoň s jedným takým človekom hovoriť, aspoň telefonicky.</p><a href="https://www.rakathon.cz/">rakathon.cz</a></article>
+<article><h3>Hack Košice a študentské hackathony</h3><p>Najznámejší študentský hackathon na Slovensku: malé tímy, intenzívny čas, demo na konci. Bežné hodnotiace kritériá týchto podujatí sú dopad, technické prevedenie, použiteľnosť a prezentácia.</p><p class="we"><b>Rozhodli sme:</b> rovnaké kritériá, plus samostatné body za nasadenie a propagáciu, ktoré sa na školách často vynechávajú.</p><a href="https://hackkosice.com/">hackkosice.com</a></article>
+<article><h3>Koľko lásky sa zmestí do krabice od topánok?</h3><p>Slovenská vianočná zbierka pre osamelých seniorov, ktorá podľa organizátorov rozdala viac ako 293 000 krabíc. Ukážka, že najväčší dopad má často jednoduchá vec, dobre zorganizovaná.</p><p class="we"><b>Rozhodli sme:</b> výzva Krabica od srdca. Názov a koncept zbierky sú chránenou známkou, preto ich v riešeniach nepoužívame.</p><a href="https://www.startitup.sk/?p=984990">startitup.sk</a></article>
+<article><h3>Eurostat: potravinový odpad v EÚ</h3><p>V roku 2022 vzniklo v EÚ približne 132 kg potravinového odpadu na obyvateľa, z toho 54 % v domácnostiach, teda okolo 72 kg. Slovenské odhady sa podľa metodiky pohybujú zhruba od 100 do 160 kg na osobu.</p><p class="we"><b>Rozhodli sme:</b> výzva Nič do koša a pravidlo, že každé číslo v pitchi má zdroj.</p><a href="https://slovakia.representation.ec.europa.eu/news/v-roku-2022-sa-v-eu-vyhodilo-132-kilogramov-potravin-na-obyvatela-2024-10-04_sk">ec.europa.eu</a></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="odovzdanie">
+<div class="wrap two">
+<div>
+<p class="prompt">~/hello-vianoce $ <b>gh issue create --template odovzdanie</b></p>
+<h2>Odovzdanie ako GitHub Issue</h2>
+<p>Rovnako ako zadania z PRO: najneskôr o 13:00 založte Issue s touto šablónou. Bez URL nasadeného riešenia a odkazu na repozitár sa tím na prezentácie nezaradí.</p>
+<p style="color:var(--mute)">README v repozitári obsahuje: problém v dvoch vetách, ako aplikáciu spustiť, vyplnený launch canvas a zoznam toho, čo vzniklo s pomocou AI.</p>
+</div>
+<div class="code"><button class="copy" id="cp">Kopírovať</button><pre id="tpl">## Tím
+Názov tímu:
+Členovia a roly:
+
+## Výzva
+[ ] číslo a názov výzvy  /  [ ] vlastná téma (schválená o 8:45)
+
+## Riešenie
+Jedna veta: Pomáhame ___, ktorí ___, tým, že ___.
+Nasadená URL:
+Repozitár:
+Slajdy:
+
+## Nasadenie a propagácia
+Prvých 5 používateľov:
+Partner:
+Hlavný kanál:
+Kto to bude udržiavať po Vianociach:
+
+## Čo nestihneme
+</pre></div>
+</div>
+</section>
+
+<section class="band alt" id="faq">
+<div class="wrap two">
+<div>
+<p class="prompt">~/hello-vianoce $ <b>hello-vianoce --help</b></p>
+<h2>Časté otázky</h2>
+<details><summary>Musím vedieť dobre programovať?</summary><p>Nie. Tím potrebuje aj človeka na výskum, dizajn a pitch. Štvrtina bodov je za dopad a pätina za nasadenie a propagáciu.</p></details>
+<details><summary>Môžeme mať pripravený kód dopredu?</summary><p>Nie. Pripraviť si môžete prostredie, šablónu repozitára a podklady o probléme. Kód vzniká počas hackathonu a história commitov to ukáže.</p></details>
+<details><summary>Ako funguje vlastná téma?</summary><p>Pošlete ju do prihlášky týždeň vopred alebo najneskôr pri kickoffe. Musí mať konkrétnu skupinu ľudí a vyučujúci ju schváli do 8:45. Hodnotí sa podľa rovnakých kritérií.</p></details>
+<details><summary>Čo ak nám deploy nefunguje?</summary><p>Na checkpointe o 10:15 musí byť na GitHub Pages aspoň prázdna stránka s názvom tímu. Kto nasadzuje prvýkrát až o 12:45, riskuje.</p></details>
+<details><summary>V akom jazyku máme programovať?</summary><p>V akomkoľvek, ktorý tím zvládne. Odporúčame web (HTML, CSS, JS) alebo C# Blazor, lebo oboje beží na GitHub Pages zadarmo.</p></details>
+<details><summary>Čo sa stane s projektom po hackathone?</summary><p>Patrí tímu. Najlepšie projekty ukážeme v januári partnerom a môžu pokračovať ako ročníkový alebo maturitný projekt, ak sa na tom dohodnete s vyučujúcim.</p></details>
+<details><summary>Smiem pracovať s osobnými údajmi?</summary><p>Nie s reálnymi. Používajte vymyslené mená a dáta a v pitchi povedzte, ako by ste údaje chránili. Pri téme duševného zdravia nič neukladajte na server.</p></details>
+</div>
+<div>
+<p class="prompt" style="margin-top:6px">interaktívny terminál · skúste <b>help</b></p>
+<div class="term">
+<div class="tb"><i></i><i></i><i></i><span>hello-vianoce shell v1.0</span></div>
+<div id="out" aria-live="polite"><span class="c">Hello, Vianoce! shell v1.0</span>
+Napíšte help a stlačte Enter.
+</div>
+<form id="tf"><label for="cmd">$</label><input id="cmd" autocomplete="off" spellcheck="false" placeholder="help"></form>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<div class="wrap cols">
+<div><p class="big">Nápady sú zadarmo. Darček z nich musíte zabaliť sami.</p><p>Stredná priemyselná škola informačných technológií a Gymnázium, Nábrežná 1325, 024 01 Kysucké Nové Mesto</p></div>
+<div><h3>~/organizatori</h3><ul><li>Tomáš Mucha, predmet PRO</li><li>4.BI · 4.CI · 4.AT</li><li>Termín a miestnosť oznámime na Discorde a EduPage</li></ul></div>
+<div><h3>~/odkazy</h3><ul><li><a href="https://discord.gg/eSQDsna4d7">Discord PRO</a></li><li><a href="https://github.com/SPSITKNM/SPSITKNM">Repozitár predmetu</a></li><li><a href="https://hello-spsit.vercel.app/">Hello, SPŠIT!</a></li><li><a href="https://www.spsknm.sk/ssknm/">Web školy</a></li></ul></div>
+</div>
+<div class="wrap"><p style="margin-top:28px;font:13px var(--mono)">© 2026 Hello, Vianoce! · non scholae, sed vitae discimus</p></div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const icon={
+senior:'<circle cx="22" cy="12" r="6" fill="#ffd27a"/><path d="M10 40c0-8 5-14 12-14s12 6 12 14z" fill="#ff4d5e"/><rect x="30" y="22" width="3" height="18" fill="#f3efe6"/>',
+food:'<ellipse cx="22" cy="30" rx="17" ry="7" fill="#f3efe6"/><path d="M8 28a14 12 0 0 1 28 0z" fill="#ffd27a"/><circle cx="22" cy="12" r="3" fill="#ff4d5e"/>',
+scam:'<rect x="11" y="4" width="22" height="36" rx="4" fill="#f3efe6"/><rect x="14" y="10" width="16" height="10" rx="2" fill="#ff4d5e"/><path d="M22 24v7M22 34v1" stroke="#0b1f1a" stroke-width="3"/>',
+paw:'<ellipse cx="22" cy="30" rx="9" ry="8" fill="#ffd27a"/><circle cx="11" cy="19" r="4" fill="#ffd27a"/><circle cx="18" cy="12" r="4" fill="#ffd27a"/><circle cx="26" cy="12" r="4" fill="#ffd27a"/><circle cx="33" cy="19" r="4" fill="#ffd27a"/>',
+heat:'<path d="M22 4c8 10 12 16 12 24a12 12 0 0 1-24 0c0-6 4-10 6-14 2 4 3 6 6 7-1-7 0-12 0-17z" fill="#ff4d5e"/><path d="M22 26c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="#ffd27a"/>',
+mind:'<circle cx="22" cy="22" r="16" fill="#8fe3b8"/><path d="M14 25c3 4 13 4 16 0" stroke="#0b1f1a" stroke-width="3" fill="none"/><circle cx="16" cy="17" r="2.4" fill="#0b1f1a"/><circle cx="28" cy="17" r="2.4" fill="#0b1f1a"/>',
+market:'<path d="M6 16 22 6l16 10z" fill="#ff4d5e"/><rect x="9" y="16" width="26" height="22" fill="#f3efe6"/><rect x="18" y="26" width="8" height="12" fill="#ffd27a"/>',
+access:'<circle cx="20" cy="8" r="4" fill="#ffd27a"/><path d="M20 13v12h10l4 9" stroke="#f3efe6" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="18" cy="31" r="9" stroke="#8fe3b8" stroke-width="4" fill="none"/>',
+own:'<path d="M22 3l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#ffd27a"/>'
+};
+const ch=[
+{i:'senior',n:'Krabica od srdca',lv:'stredná',k:'Osamelosť seniorov',s:'Darcovia chcú pomôcť, domovy seniorov majú zoznamy prianí, ale všetko beží cez tabuľky, telefonáty a skupiny na Facebooku.',
+who:'Seniori v domovoch sociálnych služieb a osamelí seniori v okolí, sociálne pracovníčky, rodiny a študenti, ktorí chcú darovať.',
+why:'Vianočné zbierky pre seniorov sú na Slovensku obrovské: jedna celoslovenská výzva podľa organizátorov rozdala viac ako 293 000 krabíc. Kde je veľa dobrej vôle, je aj veľa chaosu: niektorí seniori dostanú dva darčeky, iní žiadny, a priania sa strácajú v e-mailoch.',
+mis:'Postavte systém, ktorý spáruje darcu s konkrétnym (anonymizovaným) prianím seniora a postráži, aby nikto neostal bez darčeka.',
+mvp:['Zariadenie zadá počet seniorov a anonymné kartičky prianí (krstné meno, vek, záľuby, čo potrebuje).','Darca si kartičku „zarezervuje“, nikto iný ju už nevezme.','Stav krabice: zarezervovaná → pripravená → odovzdaná, prehľad pre zariadenie.'],
+bon:['Štítok s QR kódom na krabicu, ktorý po naskenovaní zmení stav.','Upozornenie na kartičky, ktoré tri dni pred termínom nikto nevzal.','Režim „Zavolaj starkému“: rozpis telefonátov študentov so seniormi počas sviatkov.'],
+st:'Web (HTML + JS + localStorage) alebo C# Blazor. Bonus: jednoduchý backend.',
+go:'Partner: domov sociálnych služieb v okolí, mestský úrad. Pilot s jednou triedou a jedným zariadením ešte pred Vianocami. Propagácia cez EduPage rodičom a školský Instagram.',
+m:'Počet spárovaných kartičiek, počet seniorov bez darčeka (cieľ 0).',
+w:'Kartičky nesmú obsahovať priezvisko ani diagnózu. Názov a koncept zbierky „Koľko lásky sa zmestí do krabice od topánok?“ sú chránenou známkou, preto vlastný názov.'},
+{i:'food',n:'Nič do koša',lv:'ľahšia',k:'Plytvanie jedlom',s:'Štedrá večera pre dvanásť ľudí, zemiakový šalát na tri dni a polovica skončí v koši.',
+who:'Rodiny, ktoré varia na sviatky, a ľudia, ktorým by zvyšné jedlo pomohlo.',
+why:'Podľa Eurostatu vzniklo v EÚ v roku 2022 približne 132 kg potravinového odpadu na obyvateľa, viac ako polovica v domácnostiach. Slovenské odhady sa podľa metodiky pohybujú zhruba od 100 do 160 kg na osobu ročne. Vianoce sú obdobie, keď sa varí najviac „pre istotu“.',
+mis:'Pomôžte rodine navariť a nakúpiť presne toľko, koľko zje, a zvyšky premeniť na ďalšie jedlá namiesto koša.',
+mvp:['Kalkulačka porcií pre vianočné jedlá podľa počtu dospelých a detí.','Nákupný zoznam vygenerovaný z vybraného menu.','Odhad, koľko eur a kíl ušetrí oproti „vareniu pre istotu“.'],
+bon:['Recepty zo zvyškov na 25. a 26. december.','„Chladnička“: čo treba zjesť do kedy.','Zdieľanie prebytkov susedom alebo charite, s pravidlami bezpečnosti potravín.'],
+st:'Web, čisto na strane klienta. Výborné na prvý hackathon.',
+go:'Rodičia cez EduPage ešte pred Štedrým dňom, školská jedáleň ako partner pre dáta o porciách, potravinové banky a charity ako ďalší krok.',
+m:'Ušetrené kilogramy a eurá na rodinu, počet použití do 24. decembra.',
+w:'Pri zdieľaní jedla upozornite na hygienické pravidlá a dátumy spotreby.'},
+{i:'scam',n:'Podvod pod stromčekom',lv:'stredná',k:'Online podvody',s:'Falošné e-shopy, SMS o nedoručenom balíku, „vyhrali ste iPhone“. Pred Vianocami podvodníci žnú.',
+who:'Starí rodičia, ale aj spolužiaci, ktorí nakupujú prvýkrát sami.',
+why:'Najviac sa nakupuje online práve pred sviatkami a s tým rastie aj počet podvodných správ o balíkoch a lacných ponúk. Najzraniteľnejší sú ľudia, ktorí nevyrastali s internetom, a hanbia sa spýtať.',
+mis:'Naučte starkých rozoznať podvod skôr, ako kliknú, tak, aby ich to bavilo a necítili sa hlúpo.',
+mvp:['Tréningová hra „Podvod alebo nie?“ s aspoň desiatimi realistickými SMS, e-mailmi a e-shopmi.','Po každej odpovedi vysvetlenie: na čo sa pozrieť (adresa, IČO, tlak na čas, platba vopred).','Veľké písmo, vysoký kontrast, ovládanie jedným prstom.'],
+bon:['Kontrolór odkazu: jednoduché pravidlá na podozrivé domény.','Režim „vnuk“: pošli starkému výzvu s piatimi príkladmi.','Tlačiteľný ťahák na chladničku.'],
+st:'Web. Bonus: Claude API na vysvetlenie neznámej správy, s jasným upozornením, že AI sa môže mýliť.',
+go:'Partneri: Senior klub, mestská knižnica, preventistka polície. Kanál: študenti to ukážu vlastným starým rodičom cez sviatky. To je prvých 50 používateľov.',
+m:'Úspešnosť v hre pred a po tréningu, počet starých rodičov, ktorí ju dohrali.',
+w:'Do hry nedávajte skutočné odkazy na podvodné stránky.'},
+{i:'paw',n:'Labka nie je darček',lv:'stredná',k:'Opustené zvieratá',s:'Šteniatko pod stromčekom vyzerá na fotke krásne. V marci býva v útulku.',
+who:'Rodiny, ktoré zvažujú zviera, útulky a ich dobrovoľníci.',
+why:'Útulky dlhodobo upozorňujú, že zvieratá darované bez rozmyslu sa po sviatkoch často vracajú. Útulky pritom potrebujú dobrovoľníkov a adoptérov, ktorí vedia, do čoho idú.',
+mis:'Premeňte impulz „chcem psa na Vianoce“ na zodpovedné rozhodnutie, alebo na pomoc útulku.',
+mvp:['Test pripravenosti: čas, priestor, náklady, alergie, dovolenky; výsledok s vysvetlením.','Kalkulačka ročných nákladov na zviera.','Katalóg zvierat z útulku (vzorové dáta) s filtrom podľa životného štýlu.'],
+bon:['Rozpis venčenia pre dobrovoľníkov.','„Darček inak“: virtuálna adopcia alebo zbierka krmiva.','Zdieľateľná karta výsledku testu.'],
+st:'Web alebo C# Blazor s JSON dátami.',
+go:'Partner: útulok v regióne, ktorý dodá skutočné profily zvierat. Kanál: školský Instagram a skupiny majiteľov zvierat.',
+m:'Počet dokončených testov a dobrovoľníckych prihlásení.',
+w:'Nepíšte čísla o útulkoch bez zdroja. Opýtajte sa útulku priamo.'},
+{i:'heat',n:'Teplo domova',lv:'stredná až ťažšia',k:'Energetická chudoba',s:'Kúrenie, rúra bežiaca celý deň a svetelné reťaze. Decembrový účet prekvapí najmä tých, ktorí majú najmenej.',
+who:'Domácnosti s nízkym príjmom, seniori v starých domoch, študenti na internáte.',
+why:'Ceny energií rodinné rozpočty po roku 2022 citeľne zasiahli. Ľudia často nevedia, čo v domácnosti míňa najviac, a úspory hľadajú na nesprávnom mieste.',
+mis:'Ukážte domácnosti, kde jej utekajú peniaze za energie, a dajte jej tri konkrétne kroky, ktoré stoja nula eur.',
+mvp:['Zoznam spotrebičov s príkonom a hodinami používania → kWh a eurá za december.','Cena za kWh ako vstup používateľa, nie natvrdo.','Tri najväčšie položky a odporúčanie pre každú.'],
+bon:['Porovnanie LED a starej svetelnej reťaze.','Scenáre „čo ak“: o stupeň menej, kratšie pečenie.','Export do PDF alebo tlač pre seniorov.'],
+st:'C# (výpočtové jadro + Blazor UI) alebo web. Dobré na precvičenie OOP.',
+go:'Partner: sociálne oddelenie mesta, energetický poradca. Kanál: leták s QR kódom v čakárni u lekára či na pošte.',
+m:'Odhadnuté ušetrené kWh a eurá, počet domácností.',
+w:'Nedávajte finančné rady, len informácie. Výpočty overte na skutočnom účte jedného člena tímu.'},
+{i:'mind',n:'Nie si v tom sám',lv:'citlivá téma',k:'Duševné zdravie mladých',s:'Sviatky majú byť šťastné. Pre časť mladých sú stresom: hádky doma, samota, tlak na výkon pred polrokom.',
+who:'Študenti a spolužiaci, triedni učitelia, školský psychológ.',
+why:'Odborné linky pomoci pre mladých hovoria, že počas sviatkov ich ľudia potrebujú rovnako ako inokedy, často viac. Najťažší krok je uvedomiť si, že je v poriadku ozvať sa.',
+mis:'Postavte bezpečné miesto, kde si mladý človek všimne, ako mu je, a nájde cestu k pomoci, bez registrácie a bez toho, aby sa jeho dáta niekam posielali.',
+mvp:['Denník nálady uložený len v zariadení (localStorage), nič na server.','Krátke techniky na zvládnutie stresu: dýchanie, uzemnenie.','Na každej obrazovke viditeľné kontakty: IPčko (ipcko.sk) a Linka detskej istoty 116 111.'],
+bon:['Prehľad nálady za posledné dva týždne.','„Pošli kamarátovi“: šablóny správ, ako sa ozvať niekomu, o koho sa bojím.','Verzia pre triedneho učiteľa: ako rozpoznať, že študent potrebuje pomoc.'],
+st:'Web. Dôraz na dizajn, texty a súkromie, nie na zložitosť.',
+go:'Partner: školský psychológ, ktorý texty skontroluje pred zverejnením. Kanál: nástenka a EduPage, nie súťaž o počet používateľov.',
+m:'Používateľský test s piatimi spolužiakmi: rozumejú tomu, cítia sa bezpečne?',
+w:'Aplikácia nediagnostikuje a nenahrádza odborníka. Nič neukladá na server. Pred zverejnením ju musí vidieť dospelý odborník.'},
+{i:'market',n:'Kúp od suseda',lv:'stredná',k:'Lokálna ekonomika',s:'Medovníkárka, drevorezbár, včelár. Majú skvelé darčeky, ale nie e-shop, a obrovské platformy ich prevalcujú.',
+who:'Lokálni výrobcovia a remeselníci z Kysúc a ľudia, ktorí hľadajú darček s príbehom.',
+why:'Peniaze minuté u lokálneho výrobcu zostávajú v regióne. Malý výrobca však nemá čas ani zručnosti spravovať web a sociálne siete.',
+mis:'Dajte lokálnym výrobcom vitrínu, ktorú zvládnu spravovať aj z mobilu, a ľuďom dôvod kúpiť darček od suseda.',
+mvp:['Katalóg výrobcov a produktov (vzorové dáta) s filtrom podľa obce a ceny.','Profil výrobcu s príbehom a kontaktom.','„Rezervácia na vyzdvihnutie“ namiesto online platby.'],
+bon:['Mapa výrobcov.','Darčekový poukaz s QR kódom.','Jednoduchý formulár, ktorým výrobca pridá produkt sám.'],
+st:'Web alebo Blazor, dáta v JSON. Bonus: Leaflet mapa.',
+go:'Partner: mesto a jeho vianočné trhy, informačné centrum. Prvých päť výrobcov osloviť osobne, napríklad rodičov či známych.',
+m:'Počet zapojených výrobcov a rezervácií.',
+w:'Nepoužívajte skutočné mená výrobcov bez ich súhlasu.'},
+{i:'access',n:'Zima bez bariér',lv:'stredná až ťažšia',k:'Prístupnosť mesta',s:'Neodhrnutý chodník, zľadovatená rampa, schody na vianočné trhy. Pre človeka na vozíku alebo mamu s kočíkom je to stena.',
+who:'Ľudia na vozíku, seniori s chodítkom, rodičia s kočíkmi, nevidiaci a slabozrakí.',
+why:'V zime sa bariéry v meste násobia a informácie o tom, kde sa dá bezpečne prejsť, nikde nie sú. Mesto sa o probléme často dozvie neskoro.',
+mis:'Vytvorte komunitný prehľad bariér v meste, ktorý pomôže ľuďom naplánovať cestu a mestu vedieť, kde treba zasiahnuť.',
+mvp:['Nahlásenie bariéry: miesto, typ, fotka alebo popis.','Zoznam alebo mapa nahlásených miest so stavom: nahlásené → vyriešené.','Samotná aplikácia spĺňa základy prístupnosti: kontrast, ovládanie klávesnicou, čítačka obrazovky.'],
+bon:['Trasa z bodu A do bodu B s vyhnutím sa bariéram.','Export pre mestský úrad.','Hlasovanie „aj mne to vadí“ na prioritizáciu.'],
+st:'Web + Leaflet mapa (na GitHub Pages funguje), dáta v JSON.',
+go:'Partner: mestský úrad, organizácie ľudí so zdravotným znevýhodnením. Kanál: jeden pilotný mapovací deň so spolužiakmi okolo školy.',
+m:'Počet nahlásených a vyriešených bariér.',
+w:'Aplikácia o prístupnosti, ktorá sama nie je prístupná, je v porote minus.'},
+{i:'own',n:'Vlastná téma',lv:'ty rozhoduješ',k:'Tvoj problém',own:1,s:'Vidíte problém, ktorý ostatní prehliadajú? Doma, v obci, v autobuse do školy, na internáte. Prineste ho.',
+who:'Konkrétna skupina ľudí, ktorú viete pomenovať a s ktorou ste hovorili.',
+why:'Najlepšie hackathonové projekty často vznikajú z vlastnej skúsenosti. Kto problém pozná zvnútra, vie, čo naozaj pomôže.',
+mis:'Pošlite návrh do prihlášky týždeň vopred alebo ho predstavte pri kickoffe. Vyučujúci ho schváli do 8:45.',
+mvp:['Problém v jednej vete: „___ majú problém s ___, pretože ___.“','Aspoň jeden človek mimo tímu, ktorý problém potvrdí.','Funkčné jadro riešenia nasadené online, rovnako ako pri ostatných výzvach.'],
+bon:['Spoločenský presah: týka sa viac ľudí ako len nás.','Vianočná súvislosť nie je povinná, ale poteší.'],
+st:'Akýkoľvek, ktorý tím zvládne za jeden deň.',
+go:'Rovnaký launch canvas a rebrík nasadenia ako pri ostatných výzvach.',
+m:'Navrhne tím a obháji ho v pitchi.',
+w:'Nie hry len pre zábavu, nie „lepší rozvrh pre nás štyroch“. Téma musí niekomu mimo tímu pomáhať.'}
+];
+$('grid').innerHTML=ch.map((c,x)=>`<button class="ch${c.own?' own':''}" data-x="${x}" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true">${icon[c.i]}</svg><span class="n">${c.own?'vyzvy/vlastna':'vyzvy/'+(x+1)} · ${c.k}</span><h3>${c.n}</h3><p>${c.s}</p><span class="lv">náročnosť: ${c.lv}</span></button>`).join('');
+const li=a=>'<ul>'+a.map(t=>`<li>${t}</li>`).join('')+'</ul>';
+const dlg=$('dlg');
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b)return;const c=ch[b.dataset.x];
+$('dn').textContent=(c.own?'vyzvy/vlastna':'vyzvy/'+(+b.dataset.x+1))+' · '+c.k+' · náročnosť: '+c.lv;$('dt').textContent=c.n;
+$('dbody').innerHTML=`<p style="font-size:18px">${c.s}</p><div class="cols"><div class="box"><h4>pre koho</h4><p>${c.who}</p></div><div class="box"><h4>prečo práve teraz</h4><p>${c.why}</p></div></div><div class="box" style="border:1px solid var(--gold)"><h4>misia</h4><p style="font-size:18px">${c.mis}</p></div><div class="cols"><div><h4>MVP: musí fungovať na konci dňa</h4>${li(c.mvp)}</div><div><h4>bonus pre rýchlych</h4>${li(c.bon)}</div></div><div class="cols"><div class="box"><h4>odporúčaný stack</h4><p>${c.st}</p></div><div class="box"><h4>nasadenie a propagácia</h4><p>${c.go}</p></div></div><div class="cols"><div class="box"><h4>ako zmeriame dopad</h4><p>${c.m}</p></div><div class="box warn"><h4>pozor</h4><p>${c.w}</p></div></div>`;
+if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+$('dx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const plans={
+den:[['07:50','Kakao a setup','Notebooky, nabíjačky, repozitár zo šablóny, prvý commit s názvom tímu.'],
+['08:00','Kickoff','Prečo to robíme, pravidlá, kritériá, výzvy. 15 minút, nie viac.',1],
+['08:15','Problém, nie riešenie','Tím si vyberie výzvu, napíše personu a vetu „Ako by sme mohli…“. Krátky hovor alebo správa človeku, ktorého sa problém týka. Vlastné témy schvaľujeme do 8:45.'],
+['08:45','Hack blok I','Scope MVP na papier: tri veci, ktoré musia fungovať. Potom kód. Prvý deploy prázdnej stránky na GitHub Pages hneď.'],
+['10:15','Checkpoint s mentorom','Tri minúty na tím: čo funguje, čo blokuje, ako bude vyzerať demo. Mentor môže škrtnúť polovicu plánu, a to je dobre.',1],
+['10:30','Hack blok II','Jadro aplikácie, prvý test so spolužiakom z iného tímu. Hlas tímu medzitým píše launch canvas.'],
+['12:00','Obed','Naozaj od počítača. Najlepšie nápady prichádzajú v rade na polievku.'],
+['12:30','Feature freeze','Žiadne nové funkcie. Deploy, oprava chýb, README, Issue s odovzdaním do 13:00.',1],
+['13:00','Generálka pitchu','Celý pitch so stopkami v tíme. QR kód na URL na poslednom slajde.'],
+['13:15','Prezentácie','5 minút pitch, 2 minúty otázky, 1 minúta na výmenu. Pri ôsmich tímoch zhruba 65 minút.',1],
+['14:20','Porota a hlasovanie publika','Porota sa radí, spolužiaci hlasujú za cenu publika.'],
+['14:35','Vyhlásenie a spoločná fotka','Ceny, krátka spätná väzba každému tímu, pozvánka na januárové demo.',1]],
+hod:[['1. dvojhodinovka','Kickoff a problém','Kickoff, výber výzvy, persona, rozhovor s človekom z cieľovej skupiny, scope MVP, repozitár a prvý deploy prázdnej stránky.',1],
+['Medzi hodinami','Domáca úloha: rozhovor','Každý tím sa porozpráva aspoň s jedným človekom, ktorého sa problém týka, a zapíše tri zistenia do README.'],
+['2. dvojhodinovka','Stavba','Celá druhá hodina je hack. V polovici checkpoint s mentorom, na konci musí byť jadro nasadené online.',1],
+['Medzi hodinami','Launch canvas a slajdy','Hlas tímu dopĺňa launch canvas a pripravuje pitch. Kód sa doma nepíše.'],
+['3. dvojhodinovka','Freeze, pitch a vyhlásenie','Prvých 30 minút oprava chýb a generálka, potom prezentácie 5 + 2 minúty, hlasovanie a vyhlásenie.',1]]};
+const draw=k=>{$('tl').innerHTML=plans[k].map(p=>`<li class="${p[3]?'hot':''}"><time>${p[0]}</time><div><h3>${p[1]}</h3><p>${p[2]}</p></div></li>`).join('');
+for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.id==='t-'+k)};
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>draw(b.id.slice(2)));
+draw('den');
+
+const pitch=[['Hák a problém','45 s','Jeden človek, jedna situácia, jedno číslo so zdrojom.'],['Pre koho','30 s','Persona a čo nám povedal skutočný človek.'],['Riešenie a živé demo','2 min','Na mobile, cez nasadenú URL. Jedna cesta používateľa od začiatku do konca.'],['Nasadenie','45 s','Kde to beží, čo to stojí, kto to bude spravovať.'],['Propagácia a partneri','45 s','Prvých päť používateľov, kanál a partner.'],['Ďalší krok','15 s','Čo urobíme v januári a s čím nám môžete pomôcť.']];
+const sec=t=>t.includes('min')?parseFloat(t)*60:parseFloat(t);
+$('pbars').innerHTML=pitch.map(p=>`<div class="bar"><div class="t"><b>${p[0]}</b><span>${p[2]}</span></div><div class="v"><i style="width:${sec(p[1])/120*100}%"></i><em>${p[1]}</em></div></div>`).join('');
+
+const crit=[['Dopad',25,'rieši skutočný problém skutočných ľudí, overené rozhovorom'],['Funkčné riešenie',25,'MVP beží online, kód je čitateľný a tím ho vie vysvetliť'],['Nasadenie a propagácia',20,'launch canvas, rebrík nasadenia, realistický prvý krok'],['Prezentácia a demo',20,'príbeh, živé demo, odpovede na otázky, dodržaný čas'],['Kreativita a vianočný duch',10,'nápad, ktorý prekvapí, a teplo, ktoré z neho ide']];
+$('cbars').innerHTML=crit.map(c=>`<div class="bar"><div class="t"><b>${c[0]}</b><span>${c[2]}</span></div><div class="v"><i style="width:${c[1]*4}%"></i><em>${c[1]} b</em></div></div>`).join('');
+
+const lad=[['Funguje u nás','beží na notebooku jedného člena tímu'],['Funguje online','verejná URL, otvorí ju porota na mobile'],['Skúsil to cudzí človek','test so spolužiakom alebo s rodinou, zapísané zistenia'],['Vie o tom partner','útulok, mesto, domov seniorov alebo škola videli demo'],['Používa to päť ľudí','mimo tímu, bez toho, aby sme stáli pri nich'],['Žije bez nás','niekto ďalší ho udržiava alebo ho prevezme']];
+$('ladder').innerHTML=lad.map((l,x)=>`<li style="padding-left:${x*4}%"><div class="s"><b>${x+1}. ${l[0]}</b><span>${l[1]}</span></div></li>`).join('');
+
+const cv=[['Pre koho presne?','Kto je prvý používateľ, nie „všetci“.','rodiny s 6+ ľuďmi pri Štedrej večeri'],['Aký problém?','Čo ho bolí a ako to rieši dnes.','varia „pre istotu“, zvyšky vyhodia 27. decembra'],['Prečo my?','Čo vieme, čo iní nie.','poznáme rodinné recepty, vieme spraviť kalkulačku za deň'],['Kde to bude bežať?','Hosting, náklady, domény.','GitHub Pages, 0 € mesačne'],['Ako sa o tom dozvie?','Jeden hlavný kanál, nie desať.','oznam rodičom cez EduPage 20. decembra'],['Kto nám pomôže?','Partner, ktorý má dosah na používateľov.','školská jedáleň, potravinová banka'],['Ako zmeriame úspech?','Jedno číslo, ktoré budeme sledovať.','počet vygenerovaných nákupných zoznamov'],['Čo môže zlyhať?','Najväčšie riziko a čo s ním.','nikto to neotvorí, preto QR kód na nástenke'],['Čo urobíme zajtra?','Jeden konkrétny krok po hackathone.','ukážeme to vedúcej jedálne']];
+$('canvas').innerHTML=cv.map(c=>`<div><b>${c[0]}</b><p>${c[1]}</p><em>${c[2]}</em></div>`).join('');
+
+const chn=[['Rodina a starí rodičia','najrýchlejší prvý používateľ, sviatky sú ideálny čas'],['EduPage','oznam rodičom a učiteľom celej školy'],['Školský Instagram a Facebook','30-sekundové video dema, nie plagát'],['Plagát s QR kódom','chodba, jedáleň, čakáreň u lekára, obecná tabuľa'],['Mesto a obec','web mesta, mestské noviny, vianočné trhy'],['Partnerská organizácia','útulok, domov seniorov, knižnica majú vlastných ľudí'],['Lokálne médiá','regionálne noviny a rádio radi píšu o študentoch'],['Základné školy','študenti ukážu projekt mladším, rodičia sa dozvedia']];
+$('chan').innerHTML=chn.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+
+$('cp').addEventListener('click',async()=>{const b=$('cp');try{await navigator.clipboard.writeText($('tpl').textContent);b.textContent='Skopírované'}catch(e){const r=document.createRange();r.selectNodeContents($('tpl'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Označené, stlačte Ctrl+C'}setTimeout(()=>b.textContent='Kopírovať',2200)});
+
+/* snow */
+const cvs=$('snow'),ctx=cvs.getContext('2d');let fl=[],on=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0;
+const size=()=>{const r=cvs.getBoundingClientRect(),d=devicePixelRatio||1;cvs.width=r.width*d;cvs.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);fl=Array.from({length:Math.round(r.width/12)},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*2+.6,s:Math.random()*.6+.3,w:Math.random()*6}))};
+const tick=()=>{const w=cvs.clientWidth,h=cvs.clientHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(243,239,230,.8)';for(const f of fl){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.3;if(f.y>h){f.y=-4;f.x=Math.random()*w}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()}raf=on?requestAnimationFrame(tick):0};
+const snowRO=new ResizeObserver(size);snowRO.observe(cvs);size();if(on)tick();
+const snow=v=>{on=v;if(on&&!raf)tick();if(!on){cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,cvs.width,cvs.height)}};
+
+/* terminal */
+const out=$('out');
+const say=(t,c)=>{const s=document.createElement('span');if(c)s.className='c';s.textContent=t+'\n';out.appendChild(s);out.scrollTop=out.scrollHeight};
+const cmds={
+help:()=>'príkazy: vyzvy, plan, pitch, hodnotenie, odovzdanie, sneh, clear',
+vyzvy:()=>ch.map((c,x)=>(c.own?'  *':String(x+1).padStart(3))+'  '+c.n+'  ('+c.k+')').join('\n')+'\n→ detail: kliknite na kartu v sekcii ./vyzvy/',
+plan:()=>plans.den.map(p=>p[0]+'  '+p[1]).join('\n'),
+pitch:()=>pitch.map(p=>p[1].padEnd(6)+p[0]).join('\n'),
+hodnotenie:()=>crit.map(c=>String(c[1]).padStart(3)+' b  '+c[0]).join('\n')+'\n100 b  spolu',
+odovzdanie:()=>'GitHub Issue do 13:00: URL, repozitár, slajdy, launch canvas. Šablóna je v sekcii odovzdanie.',
+sneh:()=>{snow(!on);return on?'sneží':'sneh vypnutý'},
+'sudo vianoce':()=>'Povolenie udelené. Darček sa ale aj tak musí nasadiť sám.'
+};
+$('tf').addEventListener('submit',e=>{e.preventDefault();const v=$('cmd').value.trim().toLowerCase();$('cmd').value='';if(!v)return;say('$ '+v,1);
+if(v==='clear'){out.textContent='';return}const f=cmds[v];say(f?f():'príkaz nenájdený: '+v+' (skúste help)')});
+}
+</script>
+</body>
+</html>
